@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { 
   GitCompare, 
   X, 
@@ -19,6 +19,7 @@ export default function ComparisonDrawer() {
   const { comparedCars, removeFromCompare, addToCompare, clearCompare, isDrawerOpen, setIsDrawerOpen } = useCompare();
   const { calculateCarRange, cityConfig } = useCity();
   const navigate = useNavigate();
+  const location = useLocation();
 
   // State to show the "Add Car" picker popover
   const [showPicker, setShowPicker] = useState(false);
@@ -40,7 +41,7 @@ export default function ComparisonDrawer() {
     };
   }, [showPicker]);
 
-  if (comparedCars.length === 0 || !isDrawerOpen) return null;
+  if (comparedCars.length === 0 || !isDrawerOpen || location.pathname === '/compare') return null;
 
   // Unselected cars available to add
   const availableCars = CARS_DATA.filter(
@@ -191,12 +192,12 @@ export default function ComparisonDrawer() {
               return (
                 <div 
                   key={car.id} 
-                  className="flex items-center space-x-2.5 bg-zinc-50 border border-zinc-200 rounded-2xl p-1.5 sm:p-2 pr-3 shrink-0 min-w-[155px] max-w-[190px]"
+                  className="flex items-center space-x-2 bg-zinc-50 border border-zinc-200 rounded-2xl p-1.5 sm:p-2 pr-2.5 shrink-0 min-w-[125px] sm:min-w-[140px] max-w-[165px]"
                 >
                   <img 
                     src={car.image} 
                     alt={car.name} 
-                    className="w-11 h-8 sm:w-12 sm:h-9 object-cover rounded-xl border border-zinc-200 shrink-0"
+                    className="w-10 h-7 sm:w-11 sm:h-8 object-cover rounded-xl border border-zinc-200 shrink-0"
                   />
                   <div className="text-left min-w-0 flex-1">
                     <p className="text-xs font-bold text-black truncate">{car.name}</p>

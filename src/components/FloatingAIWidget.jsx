@@ -1,12 +1,19 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
+import { useCompare } from '../context/CompareContext';
 
 export default function FloatingAIWidget() {
   const location = useLocation();
+  const { comparedCars, isDrawerOpen } = useCompare();
 
   // Hide on AI Matchmaker page itself
   if (location.pathname === '/ai-matchmaker') return null;
+
+  // Hide if comparison drawer is currently visible on any page except /compare (where the drawer is hidden)
+  if (comparedCars.length > 0 && isDrawerOpen && location.pathname !== '/compare') {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-6 right-6 z-40">
