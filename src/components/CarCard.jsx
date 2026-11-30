@@ -35,11 +35,11 @@ export default function CarCard({ car }) {
     <div className="group bg-white rounded-3xl border border-zinc-200 overflow-hidden hover:border-zinc-400 hover:shadow-elevated transition-all duration-300 flex flex-col justify-between">
       
       {/* Top Media & Floating Badges */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100">
+      <div className="relative aspect-[16/10] overflow-hidden bg-white p-3 sm:p-4 flex items-center justify-center border-b border-zinc-100">
         <img
           src={car.image}
           alt={car.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
         />
 
@@ -91,7 +91,7 @@ export default function CarCard({ car }) {
           </div>
 
           {/* Car Name */}
-          <h3 className="text-xl font-bold tracking-tight text-black group-hover:text-zinc-800 transition-colors">
+          <h3 className="text-xl font-bold tracking-tight text-zinc-800 group-hover:text-black transition-colors">
             {car.name}
           </h3>
 

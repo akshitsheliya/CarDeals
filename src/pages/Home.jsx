@@ -84,7 +84,7 @@ export default function Home() {
           
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-black">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-800">
                 Verified New Cars Catalog
               </h2>
               <p className="text-xs sm:text-sm text-zinc-500 mt-1">

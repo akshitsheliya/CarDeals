@@ -121,7 +121,7 @@ export default function AIMatchmaker({ onSelectCar }) {
             <span>AI CAR MATCHMAKER ENGINE 2.0</span>
           </div>
           
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tightest text-black leading-[1.1] mb-5">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tightest text-zinc-800 leading-[1.1] mb-5">
             Find the right new car. <br className="hidden sm:inline" />
             <span className="text-zinc-400">Zero dealer spam.</span> Decoded by AI.
           </h1>

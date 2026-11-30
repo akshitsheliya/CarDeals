@@ -190,45 +190,45 @@ export default function DealPassModal() {
             <div>
               
               {/* Ticket Header */}
-              <div className="text-center mb-4">
-                <div className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center mx-auto mb-1.5 shadow-sm">
-                  <Check className="w-4 h-4" />
+              <div className="text-center mb-3">
+                <div className="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center mx-auto mb-1 shadow-sm">
+                  <Check className="w-3.5 h-3.5" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-black text-black pr-6 pl-6">
+                <h3 className="text-base sm:text-lg font-black text-black pr-6 pl-6">
                   Anonymous Deal Pass Issued
                 </h3>
-                <p className="text-[11px] sm:text-xs text-zinc-500 mt-0.5">
+                <p className="text-[10px] sm:text-[11px] text-zinc-500 mt-0.5">
                   Save or screenshot this boarding pass. Show it at the partner showroom desk.
                 </p>
               </div>
 
               {/* The Digital Boarding Pass Container */}
-              <div className="bg-black text-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 relative overflow-hidden shadow-2xl mb-4 border border-zinc-800">
+              <div className="bg-black text-white rounded-2xl p-3.5 sm:p-4 relative overflow-hidden shadow-2xl mb-3 border border-zinc-800">
                 
                 {/* Top Notch Cutouts (Boarding pass feel) */}
-                <div className="absolute top-0 right-10 w-5 h-2.5 bg-white rounded-b-full pointer-events-none" />
-                <div className="absolute top-0 left-10 w-5 h-2.5 bg-white rounded-b-full pointer-events-none" />
+                <div className="absolute top-0 right-10 w-4 h-2 bg-white rounded-b-full pointer-events-none" />
+                <div className="absolute top-0 left-10 w-4 h-2 bg-white rounded-b-full pointer-events-none" />
 
                 {/* Pass Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+                <div className="flex items-center justify-between pb-2.5 border-b border-zinc-800">
                   <div>
                     <span className="text-[9px] font-black uppercase tracking-widest text-zinc-400 block">
                       AUTOPURE VERIFIED DEAL PASS
                     </span>
-                    <span className="text-base font-black text-white">
+                    <span className="text-sm sm:text-base font-black text-white">
                       {activeCar.name}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[9px] font-mono text-zinc-400 block uppercase">PASS TOKEN</span>
-                    <span className="text-sm font-mono font-black text-white tracking-wider">
+                    <span className="text-[8px] font-mono text-zinc-400 block uppercase">PASS TOKEN</span>
+                    <span className="text-xs sm:text-sm font-mono font-black text-white tracking-wider">
                       {passCode}
                     </span>
                   </div>
                 </div>
 
                 {/* Pass Details Body */}
-                <div className="py-3 space-y-2 text-xs border-b border-zinc-800">
+                <div className="py-2.5 space-y-1.5 text-xs border-b border-zinc-800">
                   <div className="flex justify-between">
                     <span className="text-zinc-400">Trim / Variant:</span>
                     <span className="font-bold text-white text-right">{currentVariant.name}</span>
@@ -241,17 +241,17 @@ export default function DealPassModal() {
                     <span className="text-zinc-400">Locked Festive Benefit:</span>
                     <span className="font-bold text-white">{formatRupees(activeCar.discountAmount || 35000)}</span>
                   </div>
-                  <div className="flex justify-between pt-1.5 border-t border-zinc-800 text-xs sm:text-sm">
+                  <div className="flex justify-between pt-1 border-t border-zinc-800 text-xs sm:text-sm">
                     <span className="font-bold text-zinc-300">Guaranteed On-Road:</span>
                     <span className="font-black text-white text-sm sm:text-base">{onRoadDetails.formattedTotalExact}</span>
                   </div>
                 </div>
 
                 {/* Barcode & Validity */}
-                <div className="pt-3 flex items-center justify-between">
+                <div className="pt-2.5 flex items-center justify-between">
                   <div>
-                    <span className="text-[9px] font-mono text-zinc-500 block uppercase">BARCODE SANCTION</span>
-                    <p className="font-mono text-xs tracking-widest text-zinc-400 mt-0.5">
+                    <span className="text-[8px] font-mono text-zinc-500 block uppercase">BARCODE SANCTION</span>
+                    <p className="font-mono text-[10px] tracking-widest text-zinc-400 mt-0.5">
                       |||| || |||||| | |||| ||| |||| |
                     </p>
                   </div>
@@ -263,17 +263,17 @@ export default function DealPassModal() {
               </div>
 
               {/* Verified Partner Showrooms List */}
-              <div className="mb-4">
+              <div className="mb-3">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-black block mb-1.5 flex items-center space-x-1">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>Honored at These 3 Showrooms in {cityConfig.name.split(' ')[0]}:</span>
                 </span>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   {partnerShowrooms.map((dealer, idx) => (
                     <div 
                       key={idx}
-                      className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between text-xs"
+                      className="p-2 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between text-xs"
                     >
                       <div className="pr-2 min-w-0">
                         <p className="font-bold text-black truncate">{dealer.name}</p>
@@ -288,7 +288,7 @@ export default function DealPassModal() {
               </div>
 
               {/* Action Bar */}
-              <div className="flex items-center space-x-2.5 pt-1">
+              <div className="flex items-center space-x-2.5 pt-0.5">
                 <button
                   onClick={handleCopy}
                   className="flex-1 inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 bg-zinc-100 hover:bg-zinc-200 text-black rounded-xl text-xs font-bold transition-all border border-zinc-200"

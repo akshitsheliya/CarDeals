@@ -137,10 +137,15 @@ export default function AIMatchmakerPage() {
   ]);
   const [inputMessage, setInputMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const chatBottomRef = useRef(null);
+  const chatContainerRef = useRef(null);
 
   useEffect(() => {
-    chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTo({
+        top: chatContainerRef.current.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
   }, [messages, isTyping]);
 
   const handleSendMessage = (customText = null) => {
@@ -163,7 +168,7 @@ export default function AIMatchmakerPage() {
       let recommendedCars = [];
 
       if (lower.includes('ev') || lower.includes('petrol') || lower.includes('commute')) {
-        replyText = `For a 40-50 km daily commute (~1,200 km/month), an electric SUV like the Tata Punch EV costs approx ₹1,500/month in home charging, compared to ₹7,200/month for a petrol SUV. Over 5 years, you will save approximately ₹3.4 Lakhs in running costs alone, plus you pay 0% RTO tax in Delhi!`;
+        replyText = `For a 40-50 km daily commute (~1,200 km/month), an electric SUV like the Tata Punch EV costs approx ₹1,500/month in home charging, compared to ₹7,200/month for a petrol SUV. Over 5 years, you will save approximately ₹3.4 Lakhs in running costs alone, plus you pay ${cityConfig.name.toLowerCase().includes('delhi') ? '0% RTO tax in Delhi!' : `subsidized EV RTO in ${cityConfig.name.split(' ')[0]}!`}`;
         recommendedCars = [CARS_DATA[3], CARS_DATA[0]];
       } else if (lower.includes('safe') || lower.includes('parents') || lower.includes('family')) {
         replyText = `For parents and family safety under ₹13L, the Tata Nexon Pure S / Creative DCA is my top recommendation with 5-Star Bharat NCAP safety, 6 airbags standard, high seating stance, and high ground clearance. Maruti Brezza is a close second for effortless 4-cylinder smoothness and easy service.`;
@@ -203,7 +208,7 @@ export default function AIMatchmakerPage() {
                 AUTOPURE COGNITIVE ENGINE
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-black">
+            <h1 className="text-xl sm:text-2xl font-bold text-zinc-800">
               AI Car Matchmaker & Advisor
             </h1>
           </div>
@@ -469,11 +474,11 @@ export default function AIMatchmakerPage() {
                   {/* Body Content */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6 border-b border-zinc-800 relative z-10">
                     <div className="lg:col-span-5">
-                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-zinc-700 bg-zinc-950">
+                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-zinc-700 bg-white p-3 sm:p-4 flex items-center justify-center">
                         <img
                           src={quizResults.perfectCar.image}
                           alt={quizResults.perfectCar.name}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain"
                         />
                         <div className="absolute top-3 left-3">
                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-black">
@@ -558,11 +563,11 @@ export default function AIMatchmakerPage() {
                           className="bg-white border border-zinc-200 rounded-3xl p-5 hover:border-black transition-all shadow-subtle flex flex-col justify-between"
                         >
                           <div>
-                            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-4 bg-zinc-100 border border-zinc-200">
+                            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-4 bg-white p-3 sm:p-4 flex items-center justify-center border border-zinc-200">
                               <img
                                 src={runner.image}
                                 alt={runner.name}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-contain"
                               />
                               <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black text-white">
                                 #{idx + 2} Runner Up
@@ -647,7 +652,7 @@ export default function AIMatchmakerPage() {
             </div>
 
             {/* Chat Messages Body */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 scrollbar-none">
+            <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 scrollbar-none">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -716,8 +721,6 @@ export default function AIMatchmakerPage() {
                   </div>
                 </div>
               )}
-
-              <div ref={chatBottomRef} />
             </div>
 
             {/* Smart Prompt Suggestions Bar */}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Clock, 
@@ -20,6 +20,126 @@ import {
 import { CARS_DATA } from '../data/carsData';
 import { useCity } from '../context/CityContext';
 import { useDeal } from '../context/DealContext';
+
+function CitySelectorPopover({ currentCityName, citiesList, onSelectCity }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setIsOpen(false);
+    }
+    if (isOpen) document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center space-x-2 px-3.5 py-2 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-xl text-xs font-bold text-black focus:outline-none focus:border-black cursor-pointer shadow-subtle transition-all"
+      >
+        <MapPin className="w-3.5 h-3.5 text-black" />
+        <span>{currentCityName.split(' ')[0]}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {isOpen && (
+        <div className="absolute right-0 top-full mt-1.5 w-56 bg-white border border-zinc-300 rounded-2xl shadow-2xl z-50 p-2 max-h-60 overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 px-2 py-1">
+            Audit City
+          </p>
+          {citiesList.map((city) => {
+            const isSelected = city.name.toLowerCase().includes(currentCityName.toLowerCase().split(' ')[0]);
+            return (
+              <button
+                key={city.key}
+                type="button"
+                onClick={() => {
+                  onSelectCity(city.key);
+                  setIsOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium text-left transition-colors ${
+                  isSelected ? 'bg-black text-white font-bold' : 'hover:bg-zinc-100 text-zinc-800'
+                }`}
+              >
+                <span>{city.name}</span>
+                <span className={`text-[10px] ${isSelected ? 'text-zinc-300' : 'text-zinc-400'}`}>
+                  {city.state}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function BrandSelectorPopover({ selectedBrand, onSelectBrand }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setIsOpen(false);
+    }
+    if (isOpen) document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  const brands = [
+    { key: 'all', label: 'All Brands' },
+    { key: 'Tata', label: 'Tata Motors' },
+    { key: 'Mahindra', label: 'Mahindra' },
+    { key: 'Hyundai', label: 'Hyundai' },
+    { key: 'Maruti Suzuki', label: 'Maruti Suzuki' },
+    { key: 'Toyota', label: 'Toyota' }
+  ];
+
+  const currentLabel = brands.find((b) => b.key === selectedBrand)?.label || 'All Brands';
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center space-x-2 px-3 py-2 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-xl text-xs font-bold text-black focus:outline-none focus:border-black cursor-pointer shadow-subtle transition-all"
+      >
+        <span>{currentLabel}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {isOpen && (
+        <div className="absolute right-0 top-full mt-1.5 w-48 bg-white border border-zinc-300 rounded-2xl shadow-2xl z-50 p-2 animate-in fade-in zoom-in-95 duration-150">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 px-2 py-1">
+            Filter by Brand
+          </p>
+          {brands.map((b) => {
+            const isSelected = selectedBrand === b.key;
+            return (
+              <button
+                key={b.key}
+                type="button"
+                onClick={() => {
+                  onSelectBrand(b.key);
+                  setIsOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium text-left transition-colors ${
+                  isSelected ? 'bg-black text-white font-bold' : 'hover:bg-zinc-100 text-zinc-800'
+                }`}
+              >
+                <span>{b.label}</span>
+                {isSelected && <span className="text-[10px] text-white">✓</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function WaitingAndDiscounts() {
   const { cityConfig, citiesList, setSelectedCityKey, formatRupees, formatLakh } = useCity();
@@ -53,6 +173,14 @@ export default function WaitingAndDiscounts() {
   const biggestDiscountCar = [...CARS_DATA].sort((a, b) => b.discountAmount - a.discountAmount)[0];
   const highestDemandCar = CARS_DATA.find((c) => c.id === 'hyundai-creta') || CARS_DATA[1];
 
+  const cityName = cityConfig.name.split(' ')[0];
+  const formatCityWait = (str) => {
+    if (!str) return '';
+    return str
+      .replace(/in Delhi/gi, `in ${cityName}`)
+      .replace(/\(Delhi Yard\)/gi, `(${cityName} Yard)`);
+  };
+
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-zinc-900 pb-28 selection:bg-black selection:text-white">
       
@@ -67,32 +195,19 @@ export default function WaitingAndDiscounts() {
                 REAL-TIME INVENTORY AUDIT
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-black">
+            <h1 className="text-xl sm:text-2xl font-bold text-zinc-800">
               Live Delivery Waiting & Discount Tracker
             </h1>
           </div>
 
-          {/* City Selector */}
+          {/* City Selector Custom Popover */}
           <div className="flex items-center space-x-2">
             <span className="text-xs font-semibold text-zinc-500">Auditing for:</span>
-            <div className="relative">
-              <select
-                value={cityConfig.name.split(' ')[0].toLowerCase()}
-                onChange={(e) => {
-                  const targetKey = Object.keys(citiesList).find(k => k.toLowerCase().includes(e.target.value.toLowerCase())) || 'delhi';
-                  setSelectedCityKey(targetKey);
-                }}
-                className="px-3.5 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-bold text-black focus:outline-none focus:border-black cursor-pointer appearance-none pr-8 shadow-subtle"
-              >
-                <option value="delhi">Delhi (NCT)</option>
-                <option value="mumbai">Mumbai (MH)</option>
-                <option value="bangalore">Bangalore (KA)</option>
-                <option value="hyderabad">Hyderabad (TG)</option>
-                <option value="pune">Pune (MH)</option>
-                <option value="ahmedabad">Ahmedabad (GJ)</option>
-              </select>
-              <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            </div>
+            <CitySelectorPopover
+              currentCityName={cityConfig.name}
+              citiesList={citiesList}
+              onSelectCity={(key) => setSelectedCityKey(key)}
+            />
           </div>
 
         </div>
@@ -110,7 +225,7 @@ export default function WaitingAndDiscounts() {
                 <span className="uppercase tracking-wider">Fastest Delivery Handover</span>
                 <Clock className="w-4 h-4 text-black" />
               </div>
-              <h3 className="text-xl font-black text-black">
+              <h3 className="text-xl font-bold text-zinc-800">
                 {fastestDeliveryCar.name}
               </h3>
               <p className="text-xs text-zinc-500 mt-0.5 mb-4">
@@ -121,7 +236,7 @@ export default function WaitingAndDiscounts() {
             <div className="p-3 bg-zinc-50 rounded-2xl border border-zinc-200 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase text-zinc-400 block">Waiting Period</span>
-                <span className="text-xs font-extrabold text-black">{fastestDeliveryCar.waitingPeriod}</span>
+                <span className="text-xs font-extrabold text-black">{formatCityWait(fastestDeliveryCar.waitingPeriod)}</span>
               </div>
               <button
                 onClick={() => openDealModal(fastestDeliveryCar)}
@@ -139,7 +254,7 @@ export default function WaitingAndDiscounts() {
                 <span className="uppercase tracking-wider">Biggest Cash Benefit</span>
                 <Tag className="w-4 h-4 text-black" />
               </div>
-              <h3 className="text-xl font-black text-black">
+              <h3 className="text-xl font-bold text-zinc-800">
                 {biggestDiscountCar.name}
               </h3>
               <p className="text-xs text-zinc-500 mt-0.5 mb-4">
@@ -168,7 +283,7 @@ export default function WaitingAndDiscounts() {
                 <span className="uppercase tracking-wider">Highest Demand Backlog</span>
                 <Flame className="w-4 h-4 text-black" />
               </div>
-              <h3 className="text-xl font-black text-black">
+              <h3 className="text-xl font-bold text-zinc-800">
                 {highestDemandCar.name}
               </h3>
               <p className="text-xs text-zinc-500 mt-0.5 mb-4">
@@ -179,7 +294,7 @@ export default function WaitingAndDiscounts() {
             <div className="p-3 bg-zinc-50 rounded-2xl border border-zinc-200 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase text-zinc-400 block">Waitlist Duration</span>
-                <span className="text-xs font-extrabold text-black">{highestDemandCar.waitingPeriod}</span>
+                <span className="text-xs font-extrabold text-black">{formatCityWait(highestDemandCar.waitingPeriod)}</span>
               </div>
               <button
                 onClick={() => openDealModal(highestDemandCar)}
@@ -219,18 +334,10 @@ export default function WaitingAndDiscounts() {
           {/* Brand Filter */}
           <div className="flex items-center space-x-2 shrink-0">
             <span className="text-xs font-semibold text-zinc-500">Brand:</span>
-            <select
-              value={selectedBrand}
-              onChange={(e) => setSelectedBrand(e.target.value)}
-              className="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-bold text-black focus:outline-none focus:border-black"
-            >
-              <option value="all">All Brands</option>
-              <option value="Tata">Tata Motors</option>
-              <option value="Mahindra">Mahindra</option>
-              <option value="Hyundai">Hyundai</option>
-              <option value="Maruti Suzuki">Maruti Suzuki</option>
-              <option value="Toyota">Toyota</option>
-            </select>
+            <BrandSelectorPopover
+              selectedBrand={selectedBrand}
+              onSelectBrand={(brandKey) => setSelectedBrand(brandKey)}
+            />
           </div>
 
         </div>
@@ -266,11 +373,11 @@ export default function WaitingAndDiscounts() {
                           <img
                             src={car.image}
                             alt={car.name}
-                            className="w-14 h-10 object-cover rounded-xl border border-zinc-200 shrink-0"
+                            className="w-14 h-10 object-contain bg-white p-1 rounded-xl border border-zinc-200 shrink-0"
                           />
                           <div>
                             <span className="text-[10px] font-bold uppercase text-zinc-400 block">{car.brand}</span>
-                            <h4 className="font-extrabold text-black text-sm">{car.name}</h4>
+                            <h4 className="font-bold text-zinc-800 text-sm">{car.name}</h4>
                             <span className="text-[11px] text-zinc-500">{car.bodyType} • {car.safetyRating.split('(')[0]}</span>
                           </div>
                         </div>
@@ -287,7 +394,7 @@ export default function WaitingAndDiscounts() {
                               : 'bg-zinc-100 text-black border border-zinc-300'
                           }`}>
                             <Clock className="w-3 h-3" />
-                            <span>{car.waitingPeriod}</span>
+                            <span>{formatCityWait(car.waitingPeriod)}</span>
                           </span>
 
                           {/* Urgency Progress Indicator */}

@@ -6,7 +6,7 @@ export const CARS_DATA = [
     brand: "Tata",
     bodyType: "Compact SUV",
     tagline: "India's 5-Star Safety Icon with Futuristic Digital Cockpit",
-    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80",
+    image: "https://imgd.aeplcdn.com/664x374/n/cw/ec/141867/nexon-exterior-right-front-three-quarter-79.png?isig=0&q=80",
     exShowroomPrice: {
       min: 799000,
       max: 1549000,
@@ -94,7 +94,110 @@ export const CARS_DATA = [
       totalFiveYearRunning: 528000,
       annualEstimate: 105600,
       fuelCostPerKm: 5.8
-    }
+    },
+    specs: {
+      "engine": {
+            "displacement": "1199 cc",
+            "engineType": "1.2L Turbocharged Revotron",
+            "power": "118 bhp @ 5500 rpm",
+            "torque": "170 Nm @ 1750-4000 rpm",
+            "cylinders": 3,
+            "valves": 12,
+            "turbocharger": "Yes",
+            "transmission": "7-Speed DCA Dual Clutch / 6MT",
+            "drivetrain": "FWD",
+            "emissionStandard": "BS6 Phase 2 (RDE Compliant)"
+      },
+      "dimensions": {
+            "length": "3995 mm",
+            "width": "1804 mm",
+            "height": "1620 mm",
+            "wheelbase": "2498 mm",
+            "groundClearance": "208 mm",
+            "kerbWeight": "1260 kg",
+            "bootSpace": "382 Litres",
+            "seatingCapacity": "5 Seater",
+            "doors": "5 Doors"
+      },
+      "capacity": {
+            "fuelTankCapacity": "44 Litres",
+            "claimedMileage": "17.44 kmpl",
+            "realWorldRange": "640 km"
+      },
+      "suspensionBrakes": {
+            "frontSuspension": "Independent, Lower Wishbone, McPherson Strut with Coil Spring",
+            "rearSuspension": "Semi-Independent, Open Profile Twist Beam with Stabiliser Bar",
+            "frontBrakes": "Disc",
+            "rearBrakes": "Drum",
+            "steeringType": "Electric Power Steering (Tilt & Telescopic)",
+            "turningRadius": "5.1 Metres",
+            "tyres": "215/60 R16 Alloy",
+            "spareWheel": "Steel (215/60 R16)"
+      }
+},
+    featuresDetailed: {
+      "safety": {
+            "crashRating": "★ 5-Star Bharat NCAP (32.22/34 Adult)",
+            "airbags": "6 Airbags Standard Across All Variants",
+            "esp": true,
+            "hillHold": true,
+            "tractionControl": true,
+            "tpms": true,
+            "isofix": true,
+            "camera360": true,
+            "blindSpotMonitor": true,
+            "adas": false
+      },
+      "exterior": {
+            "sunroof": "Voice-Assisted Electric Sunroof",
+            "headlamps": "Bi-Function Full LED Projector",
+            "drls": "Sequential LED DRLs with Welcome Animation",
+            "tailLamps": "Connected X-Factor LED Tail Lamps",
+            "fogLamps": "Front LED with Cornering Assist",
+            "roofRails": true,
+            "rearSpoiler": true,
+            "alloyWheels": "16-inch Diamond Cut Aero Alloys",
+            "bodyColouredBumpers": true
+      },
+      "interior": {
+            "upholstery": "Benecke-Kaliko Dual-Tone Leatherette",
+            "ventilatedSeats": true,
+            "driverSeatAdjust": "6-Way Height Adjustable with Lumbar Support",
+            "climateControl": "Fully Automatic Temperature Control with Capacitive Touch",
+            "rearAcVents": true,
+            "cruiseControl": true,
+            "pushStart": true,
+            "wirelessCharger": true,
+            "airPurifier": "Air-O-Care with Real-time AQI Display",
+            "ambientLighting": true
+      },
+      "infotainment": {
+            "touchscreen": "10.25-inch Floating HD Touchscreen by HARMAN",
+            "digitalCluster": "10.25-inch Configurable Full Digital Instrument Cluster",
+            "speakers": "JBL 8-Speaker Sound Suite + Subwoofer",
+            "wirelessCarPlay": true,
+            "connectedTech": "iRA 2.0 (Over 50 Connected Car Features)",
+            "usbPorts": "Type-A & 45W Fast Type-C Ports (Front & Rear)"
+      }
+},
+    userRatings: {
+      "overall": 4.6,
+      "totalReviews": "1,420 Verified Owners",
+      "breakdown": {
+            "exterior": 4.8,
+            "performance": 4.5,
+            "comfort": 4.6,
+            "vfm": 4.7,
+            "mileage": 4.3
+      },
+      "topReview": {
+            "author": "Vikramaditya S.",
+            "verified": true,
+            "headline": "Undisputed Safety & High-Speed Highway Composure",
+            "text": "Completed 18,000 km across North India. The 5-star build quality and high ground clearance instill tremendous confidence on rough monsoons. The DCA gearbox is buttery smooth in city traffic.",
+            "ownershipMonths": 8
+      }
+}
   },
   {
     id: "mahindra-xuv700",
@@ -102,7 +205,7 @@ export const CARS_DATA = [
     brand: "Mahindra",
     bodyType: "SUV",
     tagline: "Unrivalled 200 PS Power with Level-2 ADAS & Dual HD Screens",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+    image: "https://imgd.aeplcdn.com/664x374/n/cw/ec/205104/xuv-7xo-exterior-right-front-three-quarter-547.png?isig=0&q=80",
     exShowroomPrice: {
       min: 1399000,
       max: 2699000,
@@ -190,7 +293,110 @@ export const CARS_DATA = [
       totalFiveYearRunning: 830000,
       annualEstimate: 166000,
       fuelCostPerKm: 7.9
-    }
+    },
+    specs: {
+      "engine": {
+            "displacement": "1997 cc",
+            "engineType": "2.0L mStallion Turbocharged Petrol",
+            "power": "197 bhp @ 5000 rpm",
+            "torque": "380 Nm @ 1750-3000 rpm",
+            "cylinders": 4,
+            "valves": 16,
+            "turbocharger": "Yes",
+            "transmission": "6-Speed Aisin Torque Converter Automatic / 6MT",
+            "drivetrain": "FWD / Optional AWD (Diesel)",
+            "emissionStandard": "BS6 Phase 2 (RDE Compliant)"
+      },
+      "dimensions": {
+            "length": "4695 mm",
+            "width": "1890 mm",
+            "height": "1755 mm",
+            "wheelbase": "2750 mm",
+            "groundClearance": "200 mm",
+            "kerbWeight": "1620 kg",
+            "bootSpace": "450 Litres (3rd row folded)",
+            "seatingCapacity": "5 or 7 Seater",
+            "doors": "5 Doors"
+      },
+      "capacity": {
+            "fuelTankCapacity": "60 Litres",
+            "claimedMileage": "13.0 kmpl (Petrol) / 16.5 kmpl (Diesel)",
+            "realWorldRange": "720 km"
+      },
+      "suspensionBrakes": {
+            "frontSuspension": "McPherson Strut with FSD (Frequency Selective Damping) & Stabiliser Bar",
+            "rearSuspension": "Multi-Link Independent Suspension with FSD & Stabiliser Bar",
+            "frontBrakes": "Ventilated Disc",
+            "rearBrakes": "Solid Disc",
+            "steeringType": "Electric Power Steering with Drive Modes (Zip, Zap, Zoom)",
+            "turningRadius": "5.4 Metres",
+            "tyres": "235/60 R18 Diamond Cut Alloy",
+            "spareWheel": "Space Saver Steel (155/90 R17)"
+      }
+},
+    featuresDetailed: {
+      "safety": {
+            "crashRating": "★ 5-Star Global NCAP (Safer Choice Award)",
+            "airbags": "7 Airbags (including Driver Knee Airbag)",
+            "esp": true,
+            "hillHold": true,
+            "tractionControl": true,
+            "tpms": true,
+            "isofix": true,
+            "camera360": true,
+            "blindSpotMonitor": true,
+            "adas": true
+      },
+      "exterior": {
+            "sunroof": "Panoramic Skyroof (Largest in Segment, 1360mm x 870mm)",
+            "headlamps": "Clear-view Full LED with Auto Booster Headlamps",
+            "drls": "Arrowhead LED Daytime Running Lights",
+            "tailLamps": "Arrow-tip Sculpted LED Tail Lamps",
+            "fogLamps": "Cornering LED Fog Lamps",
+            "roofRails": true,
+            "rearSpoiler": true,
+            "alloyWheels": "18-inch Diamond Cut Dual Tone Alloys",
+            "bodyColouredBumpers": true
+      },
+      "interior": {
+            "upholstery": "Plush White Perforated Leatherette",
+            "ventilatedSeats": true,
+            "driverSeatAdjust": "6-Way Power Driver Seat with Memory & Welcome Retract",
+            "climateControl": "Dual-Zone Automatic Climate Control with Air Ionizer",
+            "rearAcVents": true,
+            "cruiseControl": "Adaptive Cruise Control with Stop-and-Go (ADAS)",
+            "pushStart": true,
+            "wirelessCharger": true,
+            "airPurifier": "Smart Clean Air Filter with N95 Grade Media",
+            "ambientLighting": true
+      },
+      "infotainment": {
+            "touchscreen": "10.25-inch Dual Super-Screen Curved Display HD",
+            "digitalCluster": "10.25-inch Full Digital Virtual Instrument Cockpit",
+            "speakers": "Sony 3D 12-Speaker Immersive Audio with Roof Speakers",
+            "wirelessCarPlay": true,
+            "connectedTech": "AdrenoX with Alexa Built-in & 75+ Telematics Features",
+            "usbPorts": "Dual USB-C Fast Ports in 1st & 2nd Rows"
+      }
+},
+    userRatings: {
+      "overall": 4.7,
+      "totalReviews": "2,180 Verified Owners",
+      "breakdown": {
+            "exterior": 4.9,
+            "performance": 4.9,
+            "comfort": 4.7,
+            "vfm": 4.6,
+            "mileage": 4
+      },
+      "topReview": {
+            "author": "Col. Rajeshwardas K.",
+            "verified": true,
+            "headline": "Unrivalled 200PS Power & Level-2 ADAS Magic",
+            "text": "The adaptive cruise control on the Samruddhi Mahamarg makes 600km long drives effortless. The Sony sound system with roof speakers creates an IMAX-like theater inside.",
+            "ownershipMonths": 14
+      }
+}
   },
   {
     id: "hyundai-creta",
@@ -198,7 +404,7 @@ export const CARS_DATA = [
     brand: "Hyundai",
     bodyType: "SUV",
     tagline: "India's Default Favorite with Plush Luxury & 70+ Connected Features",
-    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
+    image: "https://imgd.aeplcdn.com/664x374/n/cw/ec/106815/creta-exterior-right-front-three-quarter-6.png?isig=0&q=80",
     exShowroomPrice: {
       min: 1099000,
       max: 2015000,
@@ -286,7 +492,110 @@ export const CARS_DATA = [
       totalFiveYearRunning: 562000,
       annualEstimate: 112400,
       fuelCostPerKm: 5.9
-    }
+    },
+    specs: {
+      "engine": {
+            "displacement": "1497 cc",
+            "engineType": "1.5L Smartstream MPi Petrol / 1.5L CRDi Diesel",
+            "power": "113 bhp @ 6300 rpm",
+            "torque": "144 Nm @ 4500 rpm (Petrol) / 250 Nm (Diesel)",
+            "cylinders": 4,
+            "valves": 16,
+            "turbocharger": "Optional 160PS Turbo GDi",
+            "transmission": "Intelligent Variable Transmission (iVT) / 6MT",
+            "drivetrain": "FWD",
+            "emissionStandard": "BS6 Phase 2 (RDE Compliant)"
+      },
+      "dimensions": {
+            "length": "4330 mm",
+            "width": "1790 mm",
+            "height": "1635 mm",
+            "wheelbase": "2610 mm",
+            "groundClearance": "190 mm",
+            "kerbWeight": "1230 kg",
+            "bootSpace": "433 Litres",
+            "seatingCapacity": "5 Seater",
+            "doors": "5 Doors"
+      },
+      "capacity": {
+            "fuelTankCapacity": "50 Litres",
+            "claimedMileage": "17.4 kmpl (Petrol) / 21.8 kmpl (Diesel)",
+            "realWorldRange": "780 km"
+      },
+      "suspensionBrakes": {
+            "frontSuspension": "McPherson Strut with Coil Spring",
+            "rearSuspension": "Coupled Torsion Beam Axle with Gas Shock Absorbers",
+            "frontBrakes": "Disc",
+            "rearBrakes": "Disc (All-4 Discs Standard)",
+            "steeringType": "Motor Driven Electric Power Steering",
+            "turningRadius": "5.3 Metres",
+            "tyres": "215/60 R17 Dual Tone Alloy",
+            "spareWheel": "Steel (205/65 R16)"
+      }
+},
+    featuresDetailed: {
+      "safety": {
+            "crashRating": "★ 3-Star Global NCAP (Current Facelift Has Reinforced Structure)",
+            "airbags": "6 Airbags Standard Across All Trims",
+            "esp": true,
+            "hillHold": true,
+            "tractionControl": true,
+            "tpms": true,
+            "isofix": true,
+            "camera360": true,
+            "blindSpotMonitor": true,
+            "adas": true
+      },
+      "exterior": {
+            "sunroof": "Voice Enabled Panoramic Sunroof",
+            "headlamps": "Quad-Beam Full LED Headlamps with Horizon LED Strip",
+            "drls": "Seamless Horizon LED DRL Position Lamps",
+            "tailLamps": "Connected Horizon LED Tail Lamps",
+            "fogLamps": "Integrated Bumper LED Fog Lamps",
+            "roofRails": true,
+            "rearSpoiler": true,
+            "alloyWheels": "17-inch Diamond Cut Alloys",
+            "bodyColouredBumpers": true
+      },
+      "interior": {
+            "upholstery": "Dual-Tone Cognac Brown & Pearl White Leatherette",
+            "ventilatedSeats": true,
+            "driverSeatAdjust": "8-Way Power Adjustable Driver Seat",
+            "climateControl": "Dual Zone Automatic Temperature Control",
+            "rearAcVents": true,
+            "cruiseControl": "Smart Adaptive Cruise Control with Stop & Go",
+            "pushStart": true,
+            "wirelessCharger": true,
+            "airPurifier": "Auto Healthy Air Purifier with Touch Display",
+            "ambientLighting": true
+      },
+      "infotainment": {
+            "touchscreen": "10.25-inch Integrated HD Infotainment Screen",
+            "digitalCluster": "10.25-inch High Resolution Digital Cluster with Themes",
+            "speakers": "Bose Premium 8-Speaker Sound System",
+            "wirelessCarPlay": true,
+            "connectedTech": "Hyundai Bluelink with 70+ Connected Features & OTA",
+            "usbPorts": "Front Type-A & Type-C + Rear Dual Type-C Chargers"
+      }
+},
+    userRatings: {
+      "overall": 4.6,
+      "totalReviews": "3,450 Verified Owners",
+      "breakdown": {
+            "exterior": 4.7,
+            "performance": 4.5,
+            "comfort": 4.8,
+            "vfm": 4.6,
+            "mileage": 4.4
+      },
+      "topReview": {
+            "author": "Sunil Narang",
+            "verified": true,
+            "headline": "The Gold Standard for Urban Luxury & Comfort",
+            "text": "The iVT automatic is completely jerk-free in Mumbai bumper-to-bumper jams. The panoramic sunroof and ventilated seats keep the family delighted in peak summers.",
+            "ownershipMonths": 6
+      }
+}
   },
   {
     id: "tata-punch-ev",
@@ -294,7 +603,7 @@ export const CARS_DATA = [
     brand: "Tata",
     bodyType: "EV",
     tagline: "India's First Dedicated acti.ev Platform SUV with 421 km Range",
-    image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=80",
+    image: "https://imgd.aeplcdn.com/664x374/n/cw/ec/172825/punch-exterior-right-front-three-quarter-250.png?isig=0&q=80",
     exShowroomPrice: {
       min: 999000,
       max: 1429000,
@@ -381,7 +690,110 @@ export const CARS_DATA = [
       totalFiveYearRunning: 162000,
       annualEstimate: 32400,
       fuelCostPerKm: 1.25
-    }
+    },
+    specs: {
+      "engine": {
+            "displacement": "Permanent Magnet Synchronous Motor (acti.ev)",
+            "engineType": "Pure Electric Liquid-Cooled Gen-2 Permanent Magnet Motor",
+            "power": "120 bhp (89 kW)",
+            "torque": "190 Nm Instant Electric Torque",
+            "cylinders": 0,
+            "valves": 0,
+            "turbocharger": "No (Direct EV Drive)",
+            "transmission": "Single-Speed E-Transmission with Multi-Regen Paddles",
+            "drivetrain": "FWD",
+            "emissionStandard": "Zero Tailpipe Emissions (Pure Electric)"
+      },
+      "dimensions": {
+            "length": "3857 mm",
+            "width": "1742 mm",
+            "height": "1633 mm",
+            "wheelbase": "2445 mm",
+            "groundClearance": "190 mm",
+            "kerbWeight": "1215 kg",
+            "bootSpace": "366 Litres + 14 Litres Frunk",
+            "seatingCapacity": "5 Seater",
+            "doors": "5 Doors"
+      },
+      "capacity": {
+            "fuelTankCapacity": "35 kWh Prismatic Cell Battery Pack",
+            "claimedMileage": "421 km MIDC Range",
+            "realWorldRange": "290 km Real World"
+      },
+      "suspensionBrakes": {
+            "frontSuspension": "Independent, Lower Wishbone, McPherson Strut with Coil Spring",
+            "rearSuspension": "Semi-Independent Twist Beam with Dual Path Strut",
+            "frontBrakes": "All-4 Disc Brakes",
+            "rearBrakes": "Disc",
+            "steeringType": "Electric Power Steering with City & Sport Modes",
+            "turningRadius": "4.9 Metres",
+            "tyres": "195/60 R16 Low Rolling Resistance Alloys",
+            "spareWheel": "Puncture Repair Kit + Space Saver"
+      }
+},
+    featuresDetailed: {
+      "safety": {
+            "crashRating": "★ 5-Star Bharat NCAP (Highest Ever Score 31.46/32 Adult)",
+            "airbags": "6 Airbags Standard Across All Variants",
+            "esp": true,
+            "hillHold": true,
+            "tractionControl": true,
+            "tpms": true,
+            "isofix": true,
+            "camera360": true,
+            "blindSpotMonitor": true,
+            "adas": false
+      },
+      "exterior": {
+            "sunroof": "Voice-Assisted Electric Sunroof",
+            "headlamps": "Smart Digital Bi-LED Projector Headlamps",
+            "drls": "Smart Digital LED Front Light Bar with Charging Status",
+            "tailLamps": "Connected LED Signature Tail Lamps",
+            "fogLamps": "Front LED Fog Lamps with Cornering Function",
+            "roofRails": true,
+            "rearSpoiler": true,
+            "alloyWheels": "16-inch Hyper-Style Aerodynamic Alloys",
+            "bodyColouredBumpers": true
+      },
+      "interior": {
+            "upholstery": "Eco-Friendly Premium Leatherette",
+            "ventilatedSeats": true,
+            "driverSeatAdjust": "6-Way Height Adjustable Driver Seat",
+            "climateControl": "Fully Automatic AC with Electro-Hydraulic Compressor",
+            "rearAcVents": true,
+            "cruiseControl": true,
+            "pushStart": true,
+            "wirelessCharger": true,
+            "airPurifier": "Air Purifier with PM2.5 Micro Filter",
+            "ambientLighting": true
+      },
+      "infotainment": {
+            "touchscreen": "10.25-inch Cinematic Touchscreen by HARMAN",
+            "digitalCluster": "10.25-inch Full Digital Instrument Cluster with Full Map View",
+            "speakers": "HARMAN 6-Speaker System with Custom EV Acoustic Tuning",
+            "wirelessCarPlay": true,
+            "connectedTech": "ZConnect App with Remote AC, Geo-Fencing & Charging Locator",
+            "usbPorts": "Type-A & 45W Fast Type-C Charger"
+      }
+},
+    userRatings: {
+      "overall": 4.8,
+      "totalReviews": "890 Verified Owners",
+      "breakdown": {
+            "exterior": 4.7,
+            "performance": 4.8,
+            "comfort": 4.6,
+            "vfm": 4.9,
+            "mileage": 5
+      },
+      "topReview": {
+            "author": "Dr. Ananya Mathur",
+            "verified": true,
+            "headline": "₹1.25/km Running Cost & 5-Star Crash Protection",
+            "text": "Replaced our petrol runabout with the Punch EV. Monthly electricity bill for 1,400 km commute is barely ₹1,600! Instant electric surge makes city overtakes effortless.",
+            "ownershipMonths": 5
+      }
+}
   },
   {
     id: "maruti-suzuki-brezza",
@@ -389,7 +801,7 @@ export const CARS_DATA = [
     brand: "Maruti Suzuki",
     bodyType: "Compact SUV",
     tagline: "Bulletproof Reliability, Low Maintenance & 19.8 kmpl Hybrid Efficiency",
-    image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80",
+    image: "https://imgd.aeplcdn.com/664x374/n/cw/ec/212741/brezza-exterior-right-front-three-quarter-33.png?isig=0&q=80",
     exShowroomPrice: {
       min: 834000,
       max: 1414000,
@@ -477,7 +889,110 @@ export const CARS_DATA = [
       totalFiveYearRunning: 460000,
       annualEstimate: 92000,
       fuelCostPerKm: 5.2
-    }
+    },
+    specs: {
+      "engine": {
+            "displacement": "1462 cc",
+            "engineType": "1.5L K15C DualJet Dual VVT Smart Hybrid",
+            "power": "102 bhp @ 6000 rpm",
+            "torque": "137 Nm @ 4400 rpm",
+            "cylinders": 4,
+            "valves": 16,
+            "turbocharger": "No (Naturally Aspirated)",
+            "transmission": "6-Speed AISIN Torque Converter Automatic with Paddle Shifters / 5MT",
+            "drivetrain": "FWD",
+            "emissionStandard": "BS6 Phase 2 (RDE Compliant)"
+      },
+      "dimensions": {
+            "length": "3995 mm",
+            "width": "1790 mm",
+            "height": "1685 mm",
+            "wheelbase": "2500 mm",
+            "groundClearance": "198 mm",
+            "kerbWeight": "1150 kg",
+            "bootSpace": "328 Litres",
+            "seatingCapacity": "5 Seater",
+            "doors": "5 Doors"
+      },
+      "capacity": {
+            "fuelTankCapacity": "48 Litres",
+            "claimedMileage": "19.89 kmpl (Petrol) / 25.51 km/kg (CNG)",
+            "realWorldRange": "790 km"
+      },
+      "suspensionBrakes": {
+            "frontSuspension": "McPherson Strut & Coil Spring",
+            "rearSuspension": "Torsion Beam & Coil Spring",
+            "frontBrakes": "Ventilated Disc",
+            "rearBrakes": "Drum",
+            "steeringType": "Electric Power Steering",
+            "turningRadius": "5.0 Metres",
+            "tyres": "215/60 R16 Precision Cut Alloys",
+            "spareWheel": "Full Size Steel Wheel (215/60 R16)"
+      }
+},
+    featuresDetailed: {
+      "safety": {
+            "crashRating": "★ 4-Star Global NCAP (Proven Suzuki TECT Platform)",
+            "airbags": "6 Airbags (Front, Side, Curtain on Top Trims)",
+            "esp": true,
+            "hillHold": true,
+            "tractionControl": true,
+            "tpms": false,
+            "isofix": true,
+            "camera360": true,
+            "blindSpotMonitor": false,
+            "adas": false
+      },
+      "exterior": {
+            "sunroof": "Electric Sunroof with Anti-Pinch",
+            "headlamps": "Dual LED Projector Headlamps",
+            "drls": "Twin L-Shaped LED Daytime Running Lights",
+            "tailLamps": "Full Geometric LED Tail Lamps",
+            "fogLamps": "LED Front Fog Lamps",
+            "roofRails": true,
+            "rearSpoiler": true,
+            "alloyWheels": "16-inch Precision Cut Dual-Tone Alloys",
+            "bodyColouredBumpers": true
+      },
+      "interior": {
+            "upholstery": "Dual Tone Black & New Age Brown Fabric",
+            "ventilatedSeats": false,
+            "driverSeatAdjust": "Height Adjustable Driver Seat",
+            "climateControl": "Automatic Climate Control with Rear Vents",
+            "rearAcVents": true,
+            "cruiseControl": true,
+            "pushStart": true,
+            "wirelessCharger": true,
+            "airPurifier": false,
+            "ambientLighting": true
+      },
+      "infotainment": {
+            "touchscreen": "9-inch SmartPlay Pro+ Touchscreen Audio",
+            "digitalCluster": "Colour TFT Multi-Information Display",
+            "speakers": "Surround Sense Audio powered by ARKAMYS (6 Speakers)",
+            "wirelessCarPlay": true,
+            "connectedTech": "Suzuki Connect with 40+ Features & Alexa Skill",
+            "usbPorts": "Front Type-A & Type-C Fast Chargers"
+      }
+},
+    userRatings: {
+      "overall": 4.5,
+      "totalReviews": "4,120 Verified Owners",
+      "breakdown": {
+            "exterior": 4.4,
+            "performance": 4.2,
+            "comfort": 4.6,
+            "vfm": 4.8,
+            "mileage": 4.9
+      },
+      "topReview": {
+            "author": "Ramanathan Iyer",
+            "verified": true,
+            "headline": "Zero Maintenance Headaches & 19 kmpl Fuel Economy",
+            "text": "Maruti's 4-cylinder engine is smooth and vibration-free. First service cost was just ₹2,200. The Heads-Up Display and 360-degree camera make city driving remarkably easy.",
+            "ownershipMonths": 11
+      }
+}
   },
   {
     id: "toyota-hyryder",
@@ -485,7 +1000,7 @@ export const CARS_DATA = [
     brand: "Toyota",
     bodyType: "SUV",
     tagline: "India's True Strong-Hybrid SUV Delivering 27.97 kmpl Mileage",
-    image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
+    image: "https://imgd.aeplcdn.com/664x374/n/cw/ec/124027/hyryder-exterior-right-front-three-quarter-74.png?isig=0&q=80",
     exShowroomPrice: {
       min: 1114000,
       max: 2019000,
@@ -573,7 +1088,110 @@ export const CARS_DATA = [
       totalFiveYearRunning: 377000,
       annualEstimate: 75400,
       fuelCostPerKm: 3.8
-    }
+    },
+    specs: {
+      "engine": {
+            "displacement": "1490 cc",
+            "engineType": "1.5L TNGA Atkinson Cycle Strong Hybrid + AC Synchronous Motor",
+            "power": "114 bhp (Combined Hybrid System)",
+            "torque": "122 Nm Engine + 141 Nm Electric Motor",
+            "cylinders": 3,
+            "valves": 12,
+            "turbocharger": "No (Self-Charging Strong Hybrid)",
+            "transmission": "e-CVT (Electronic Continuously Variable Transmission)",
+            "drivetrain": "FWD / Optional All-Wheel Drive (NeoDrive MT)",
+            "emissionStandard": "BS6 Phase 2 (RDE Compliant)"
+      },
+      "dimensions": {
+            "length": "4365 mm",
+            "width": "1795 mm",
+            "height": "1645 mm",
+            "wheelbase": "2600 mm",
+            "groundClearance": "210 mm",
+            "kerbWeight": "1295 kg",
+            "bootSpace": "265 Litres (Hybrid Battery) / 373 Litres (Mild Hybrid)",
+            "seatingCapacity": "5 Seater",
+            "doors": "5 Doors"
+      },
+      "capacity": {
+            "fuelTankCapacity": "45 Litres",
+            "claimedMileage": "27.97 kmpl (Strong Hybrid)",
+            "realWorldRange": "980 km"
+      },
+      "suspensionBrakes": {
+            "frontSuspension": "McPherson Strut with Coil Spring",
+            "rearSuspension": "Torsion Beam with Coil Spring",
+            "frontBrakes": "Ventilated Disc",
+            "rearBrakes": "Disc (All-4 Discs Standard)",
+            "steeringType": "Electric Power Steering (Tilt & Telescopic)",
+            "turningRadius": "5.4 Metres",
+            "tyres": "215/60 R17 Dual-Tone Machined Alloys",
+            "spareWheel": "Steel Spare Wheel"
+      }
+},
+    featuresDetailed: {
+      "safety": {
+            "crashRating": "★ 4-Star Expected (Based on Suzuki Global-C Platform)",
+            "airbags": "6 Airbags (Front, Side, Curtain)",
+            "esp": true,
+            "hillHold": true,
+            "tractionControl": true,
+            "tpms": true,
+            "isofix": true,
+            "camera360": true,
+            "blindSpotMonitor": false,
+            "adas": false
+      },
+      "exterior": {
+            "sunroof": "Dual-Pane Panoramic Glass Sunroof",
+            "headlamps": "Split-Type Full LED Projector Headlamps",
+            "drls": "Twin LED Daytime Running Lights with Crystal Acrylic Grille",
+            "tailLamps": "Full LED C-Shaped Tail Lamps",
+            "fogLamps": "LED Front Fog Lamps",
+            "roofRails": true,
+            "rearSpoiler": true,
+            "alloyWheels": "17-inch Dual-Tone Machined Alloys",
+            "bodyColouredBumpers": true
+      },
+      "interior": {
+            "upholstery": "Dual-Tone Black & Bordeaux Leatherette with Metal Accents",
+            "ventilatedSeats": true,
+            "driverSeatAdjust": "Height Adjustable Driver Seat",
+            "climateControl": "Automatic Climate Control with PM2.5 Filter",
+            "rearAcVents": true,
+            "cruiseControl": true,
+            "pushStart": true,
+            "wirelessCharger": true,
+            "airPurifier": true,
+            "ambientLighting": true
+      },
+      "infotainment": {
+            "touchscreen": "9-inch HD Smart Playcast Touchscreen",
+            "digitalCluster": "7-inch Full Colour TFT Multi-Info Display + Heads-Up Display (HUD)",
+            "speakers": "Arkamys Premium Surround Sound (6 Speakers)",
+            "wirelessCarPlay": true,
+            "connectedTech": "Toyota i-Connect with 55+ Remote Features & Smartwatch Connectivity",
+            "usbPorts": "Front & Rear Type-A and Type-C Fast Chargers"
+      }
+},
+    userRatings: {
+      "overall": 4.7,
+      "totalReviews": "1,890 Verified Owners",
+      "breakdown": {
+            "exterior": 4.6,
+            "performance": 4.4,
+            "comfort": 4.7,
+            "vfm": 4.8,
+            "mileage": 5
+      },
+      "topReview": {
+            "author": "Kewal Krishan B.",
+            "verified": true,
+            "headline": "28 kmpl Highway Mileage & 8-Year Battery Peace of Mind",
+            "text": "Driven 22,000 km in 9 months. Tank-to-tank mileage in Delhi city traffic never drops below 26 kmpl! Pure EV mode in bumper-to-bumper jams is whisper-quiet.",
+            "ownershipMonths": 9
+      }
+}
   }
 ];
 
@@ -669,6 +1287,17 @@ export const CITIES_CONFIG = {
     fastagRegistration: 1500,
     insuranceMultiplier: 0.039
   },
+  chennai: {
+    name: "Chennai",
+    state: "Tamil Nadu",
+    petrolRtoRate: 0.13,
+    dieselRtoRate: 0.15,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.13,
+    mcdCharges: 2500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.040
+  },
   pune: {
     name: "Pune",
     state: "Maharashtra",
@@ -677,6 +1306,17 @@ export const CITIES_CONFIG = {
     evRtoRate: 0.06,
     hybridRtoRate: 0.11,
     mcdCharges: 2000,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.039
+  },
+  kolkata: {
+    name: "Kolkata",
+    state: "West Bengal",
+    petrolRtoRate: 0.10,
+    dieselRtoRate: 0.12,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.10,
+    mcdCharges: 2200,
     fastagRegistration: 1500,
     insuranceMultiplier: 0.039
   },
@@ -690,5 +1330,412 @@ export const CITIES_CONFIG = {
     mcdCharges: 1500,
     fastagRegistration: 1500,
     insuranceMultiplier: 0.037
+  },
+  jaipur: {
+    name: "Jaipur",
+    state: "Rajasthan",
+    petrolRtoRate: 0.10,
+    dieselRtoRate: 0.11,
+    evRtoRate: 0.04,
+    hybridRtoRate: 0.10,
+    mcdCharges: 1800,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  lucknow: {
+    name: "Lucknow",
+    state: "Uttar Pradesh",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,        // UP EV Subsidy & 0% RTO
+    hybridRtoRate: 0.09,
+    mcdCharges: 1600,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  chandigarh: {
+    name: "Chandigarh",
+    state: "Chandigarh (UT)",
+    petrolRtoRate: 0.06,
+    dieselRtoRate: 0.08,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.06,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.037
+  },
+  kochi: {
+    name: "Kochi",
+    state: "Kerala",
+    petrolRtoRate: 0.13,
+    dieselRtoRate: 0.15,
+    evRtoRate: 0.05,
+    hybridRtoRate: 0.13,
+    mcdCharges: 2000,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.041
+  },
+  indore: {
+    name: "Indore",
+    state: "Madhya Pradesh",
+    petrolRtoRate: 0.11,
+    dieselRtoRate: 0.12,
+    evRtoRate: 0.02,
+    hybridRtoRate: 0.11,
+    mcdCharges: 1700,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.039
+  },
+  surat: {
+    name: "Surat",
+    state: "Gujarat",
+    petrolRtoRate: 0.06,
+    dieselRtoRate: 0.07,
+    evRtoRate: 0.01,
+    hybridRtoRate: 0.06,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.037
+  },
+  patna: {
+    name: "Patna",
+    state: "Bihar",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1600,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  bhubaneswar: {
+    name: "Bhubaneswar",
+    state: "Odisha",
+    petrolRtoRate: 0.08,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.08,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  guwahati: {
+    name: "Guwahati",
+    state: "Assam",
+    petrolRtoRate: 0.07,
+    dieselRtoRate: 0.08,
+    evRtoRate: 0.02,
+    hybridRtoRate: 0.07,
+    mcdCharges: 1400,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.037
+  },
+  dehradun: {
+    name: "Dehradun",
+    state: "Uttarakhand",
+    petrolRtoRate: 0.08,
+    dieselRtoRate: 0.09,
+    evRtoRate: 0.01,
+    hybridRtoRate: 0.08,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  goa: {
+    name: "Goa (Panaji)",
+    state: "Goa",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  bhopal: {
+    name: "Bhopal",
+    state: "Madhya Pradesh",
+    petrolRtoRate: 0.11,
+    dieselRtoRate: 0.12,
+    evRtoRate: 0.02,
+    hybridRtoRate: 0.11,
+    mcdCharges: 1700,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.039
+  },
+  coimbatore: {
+    name: "Coimbatore",
+    state: "Tamil Nadu",
+    petrolRtoRate: 0.13,
+    dieselRtoRate: 0.15,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.13,
+    mcdCharges: 2200,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.040
+  },
+  nagpur: {
+    name: "Nagpur",
+    state: "Maharashtra",
+    petrolRtoRate: 0.11,
+    dieselRtoRate: 0.13,
+    evRtoRate: 0.06,
+    hybridRtoRate: 0.11,
+    mcdCharges: 2000,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.039
+  },
+  visakhapatnam: {
+    name: "Visakhapatnam",
+    state: "Andhra Pradesh",
+    petrolRtoRate: 0.12,
+    dieselRtoRate: 0.14,
+    evRtoRate: 0.05,
+    hybridRtoRate: 0.12,
+    mcdCharges: 1800,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.039
+  },
+  vadodara: {
+    name: "Vadodara",
+    state: "Gujarat",
+    petrolRtoRate: 0.06,
+    dieselRtoRate: 0.07,
+    evRtoRate: 0.01,
+    hybridRtoRate: 0.06,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.037
+  },
+  ludhiana: {
+    name: "Ludhiana",
+    state: "Punjab",
+    petrolRtoRate: 0.08,
+    dieselRtoRate: 0.09,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.08,
+    mcdCharges: 1600,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  agra: {
+    name: "Agra",
+    state: "Uttar Pradesh",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  nashik: {
+    name: "Nashik",
+    state: "Maharashtra",
+    petrolRtoRate: 0.11,
+    dieselRtoRate: 0.13,
+    evRtoRate: 0.06,
+    hybridRtoRate: 0.11,
+    mcdCharges: 1800,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.039
+  },
+  varanasi: {
+    name: "Varanasi",
+    state: "Uttar Pradesh",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  meerut: {
+    name: "Meerut",
+    state: "Uttar Pradesh",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  rajkot: {
+    name: "Rajkot",
+    state: "Gujarat",
+    petrolRtoRate: 0.06,
+    dieselRtoRate: 0.07,
+    evRtoRate: 0.01,
+    hybridRtoRate: 0.06,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.037
+  },
+  amritsar: {
+    name: "Amritsar",
+    state: "Punjab",
+    petrolRtoRate: 0.08,
+    dieselRtoRate: 0.09,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.08,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  prayagraj: {
+    name: "Prayagraj",
+    state: "Uttar Pradesh",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  ranchi: {
+    name: "Ranchi",
+    state: "Jharkhand",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.02,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  jodhpur: {
+    name: "Jodhpur",
+    state: "Rajasthan",
+    petrolRtoRate: 0.10,
+    dieselRtoRate: 0.11,
+    evRtoRate: 0.04,
+    hybridRtoRate: 0.10,
+    mcdCharges: 1600,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  raipur: {
+    name: "Raipur",
+    state: "Chhattisgarh",
+    petrolRtoRate: 0.08,
+    dieselRtoRate: 0.09,
+    evRtoRate: 0.01,
+    hybridRtoRate: 0.08,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  gwalior: {
+    name: "Gwalior",
+    state: "Madhya Pradesh",
+    petrolRtoRate: 0.11,
+    dieselRtoRate: 0.12,
+    evRtoRate: 0.02,
+    hybridRtoRate: 0.11,
+    mcdCharges: 1600,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.039
+  },
+  vijayawada: {
+    name: "Vijayawada",
+    state: "Andhra Pradesh",
+    petrolRtoRate: 0.12,
+    dieselRtoRate: 0.14,
+    evRtoRate: 0.05,
+    hybridRtoRate: 0.12,
+    mcdCharges: 1700,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.039
+  },
+  srinagar: {
+    name: "Srinagar",
+    state: "Jammu and Kashmir",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  mysore: {
+    name: "Mysore",
+    state: "Karnataka",
+    petrolRtoRate: 0.17,
+    dieselRtoRate: 0.18,
+    evRtoRate: 0.04,
+    hybridRtoRate: 0.17,
+    mcdCharges: 2500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.041
+  },
+  mangalore: {
+    name: "Mangalore",
+    state: "Karnataka",
+    petrolRtoRate: 0.17,
+    dieselRtoRate: 0.18,
+    evRtoRate: 0.04,
+    hybridRtoRate: 0.17,
+    mcdCharges: 2500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.041
+  },
+  thiruvananthapuram: {
+    name: "Thiruvananthapuram",
+    state: "Kerala",
+    petrolRtoRate: 0.13,
+    dieselRtoRate: 0.15,
+    evRtoRate: 0.05,
+    hybridRtoRate: 0.13,
+    mcdCharges: 2000,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.041
+  },
+  udaipur: {
+    name: "Udaipur",
+    state: "Rajasthan",
+    petrolRtoRate: 0.10,
+    dieselRtoRate: 0.11,
+    evRtoRate: 0.04,
+    hybridRtoRate: 0.10,
+    mcdCharges: 1600,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  shimla: {
+    name: "Shimla",
+    state: "Himachal Pradesh",
+    petrolRtoRate: 0.06,
+    dieselRtoRate: 0.07,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.06,
+    mcdCharges: 1400,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.037
+  },
+  jammu: {
+    name: "Jammu",
+    state: "Jammu and Kashmir",
+    petrolRtoRate: 0.09,
+    dieselRtoRate: 0.10,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.09,
+    mcdCharges: 1500,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.038
+  },
+  pondicherry: {
+    name: "Puducherry",
+    state: "Puducherry (UT)",
+    petrolRtoRate: 0.05,
+    dieselRtoRate: 0.06,
+    evRtoRate: 0.00,
+    hybridRtoRate: 0.05,
+    mcdCharges: 1200,
+    fastagRegistration: 1500,
+    insuranceMultiplier: 0.036
   }
 };

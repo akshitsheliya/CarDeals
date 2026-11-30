@@ -36,10 +36,11 @@ export default function Footer() {
         {/* Links Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12 text-xs sm:text-sm">
           <div>
-            <p className="font-bold text-black uppercase tracking-wider text-[11px] mb-4">
+            <p className="font-bold text-zinc-800 uppercase tracking-wider text-[11px] mb-4">
               Explore Cars
             </p>
             <ul className="space-y-2.5 text-zinc-600">
+              <li><Link to="/brands" className="font-bold text-zinc-900 hover:text-black transition-colors">All Brands in India (38)</Link></li>
               <li><Link to="/car/tata-nexon" className="hover:text-black transition-colors">Tata Nexon</Link></li>
               <li><Link to="/car/mahindra-xuv700" className="hover:text-black transition-colors">Mahindra XUV700</Link></li>
               <li><Link to="/car/hyundai-creta" className="hover:text-black transition-colors">Hyundai Creta</Link></li>

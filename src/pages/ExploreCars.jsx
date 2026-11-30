@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Search, 
@@ -25,6 +25,69 @@ import {
 import { CARS_DATA } from '../data/carsData';
 import { useCity } from '../context/CityContext';
 import { useCompare } from '../context/CompareContext';
+
+function CustomSortPopover({ sortBy, onSortChange }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setIsOpen(false);
+    }
+    if (isOpen) document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  const sortOptions = [
+    { key: 'featured', label: 'Featured / Best Match' },
+    { key: 'price-asc', label: 'Price: Low to High' },
+    { key: 'price-desc', label: 'Price: High to Low' },
+    { key: 'waiting', label: 'Shortest Waiting Period' },
+    { key: 'discount', label: 'Highest Cash Discount' }
+  ];
+
+  const currentLabel = sortOptions.find(o => o.key === sortBy)?.label || 'Featured';
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center space-x-2 px-3.5 py-2 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-xl text-xs font-bold text-black focus:outline-none focus:border-black cursor-pointer shadow-subtle transition-all"
+      >
+        <span>{currentLabel}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {isOpen && (
+        <div className="absolute right-0 top-full mt-1.5 w-52 bg-white border border-zinc-300 rounded-2xl shadow-2xl z-50 p-2 animate-in fade-in zoom-in-95 duration-150">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 px-2 py-1">
+            Sort Catalog
+          </p>
+          {sortOptions.map((opt) => {
+            const isSelected = sortBy === opt.key;
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => {
+                  onSortChange(opt.key);
+                  setIsOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium text-left transition-colors ${
+                  isSelected ? 'bg-black text-white font-bold' : 'hover:bg-zinc-100 text-zinc-800'
+                }`}
+              >
+                <span>{opt.label}</span>
+                {isSelected && <span className="text-[10px] text-white font-bold">✓</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ExploreCars() {
   const { cityConfig, calculateCarRange, formatRupees, formatLakh } = useCity();
@@ -190,13 +253,13 @@ export default function ExploreCars() {
           
           <div className="flex flex-col md:flex-row items-center gap-3">
             {/* Search Input Box */}
-            <div className="relative w-full md:w-96">
+            <div className="relative w-full md:w-80 lg:w-96">
               <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Ask or search: 'Automatic sunroof SUV under 15L'..."
+                placeholder="Search e.g. 'Sunroof SUV under 15L' or 'EV'..."
                 className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-zinc-50 border border-zinc-200 rounded-2xl focus:outline-none focus:border-black font-semibold placeholder:text-zinc-400 transition-all shadow-subtle"
               />
               {searchQuery && (
@@ -410,7 +473,7 @@ export default function ExploreCars() {
             {/* Top Bar: Count & Sorting */}
             <div className="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-subtle">
               <div>
-                <h2 className="text-lg font-extrabold text-black">
+                <h2 className="text-lg font-bold text-zinc-800">
                   {filteredCars.length} New Cars Found
                 </h2>
                 <p className="text-xs text-zinc-500 mt-0.5">
@@ -421,20 +484,10 @@ export default function ExploreCars() {
               {/* Sort By Dropdown */}
               <div className="flex items-center space-x-2 shrink-0">
                 <span className="text-xs font-semibold text-zinc-500">Sort By:</span>
-                <div className="relative">
-                  <select
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
-                    className="px-3.5 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-bold text-black focus:outline-none focus:border-black cursor-pointer appearance-none pr-8 shadow-subtle"
-                  >
-                    <option value="featured">Featured / Best Match</option>
-                    <option value="price-asc">Price: Low to High</option>
-                    <option value="price-desc">Price: High to Low</option>
-                    <option value="waiting">Shortest Waiting Period</option>
-                    <option value="discount">Highest Cash Discount</option>
-                  </select>
-                  <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
+                <CustomSortPopover
+                  sortBy={sortBy}
+                  onSortChange={(val) => setSortBy(val)}
+                />
               </div>
             </div>
 
@@ -470,11 +523,11 @@ export default function ExploreCars() {
                       <div className="bg-white rounded-3xl border border-zinc-200 overflow-hidden hover:border-zinc-400 hover:shadow-elevated transition-all flex flex-col justify-between group">
                         
                         {/* Image Container */}
-                        <div className="relative aspect-[16/10] bg-zinc-100 overflow-hidden">
+                        <div className="relative aspect-[16/10] bg-white p-3 sm:p-4 flex items-center justify-center overflow-hidden border-b border-zinc-100">
                           <img
                             src={car.image}
                             alt={car.name}
-                            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                            className="w-full h-full object-contain group-hover:scale-103 transition-transform duration-500"
                             loading="lazy"
                           />
 
@@ -510,7 +563,7 @@ export default function ExploreCars() {
                               <span className="text-zinc-600">{car.seatingCapacity}</span>
                             </div>
 
-                            <h3 className="text-xl font-extrabold tracking-tight text-black group-hover:text-zinc-800">
+                            <h3 className="text-xl font-bold tracking-tight text-zinc-800 group-hover:text-black">
                               {car.name}
                             </h3>
 

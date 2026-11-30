@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
   ArrowLeft, 
@@ -37,6 +37,62 @@ import { CARS_DATA } from '../data/carsData';
 import { useCity } from '../context/CityContext';
 import { useCompare } from '../context/CompareContext';
 import { useDeal } from '../context/DealContext';
+
+function CarDetailsCityPopover({ currentCityName, citiesList, onSelectCity }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setIsOpen(false);
+    }
+    if (isOpen) document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center space-x-1.5 px-3 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-xl text-xs font-bold text-black focus:outline-none focus:border-black cursor-pointer shadow-subtle transition-all"
+      >
+        <MapPin className="w-3.5 h-3.5 text-black" />
+        <span>{currentCityName.split(' ')[0]}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {isOpen && (
+        <div className="absolute right-0 top-full mt-1.5 w-60 bg-white border border-zinc-300 rounded-2xl shadow-2xl z-50 p-2 max-h-60 overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 px-2 py-1">
+            Select City for Taxes
+          </p>
+          {citiesList.map((city) => {
+            const isSelected = city.name.toLowerCase().includes(currentCityName.toLowerCase().split(' ')[0]);
+            return (
+              <button
+                key={city.key}
+                type="button"
+                onClick={() => {
+                  onSelectCity(city.key);
+                  setIsOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium text-left transition-colors ${
+                  isSelected ? 'bg-black text-white font-bold' : 'hover:bg-zinc-100 text-zinc-800'
+                }`}
+              >
+                <span>{city.name}</span>
+                <span className={`text-[10px] ${isSelected ? 'text-zinc-300' : 'text-zinc-400'}`}>
+                  {city.state}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function CarDetails() {
   const { id } = useParams();
@@ -254,11 +310,11 @@ export default function CarDetails() {
           <div className="lg:col-span-7 space-y-4">
             
             {/* Main Visual Container */}
-            <div className="relative aspect-[16/10] bg-zinc-100 rounded-3xl overflow-hidden border border-zinc-200 shadow-elevated group">
+            <div className="relative aspect-[16/10] bg-white rounded-3xl overflow-hidden border border-zinc-200 shadow-elevated group p-4 sm:p-6 flex items-center justify-center">
               <img
                 src={car.image}
                 alt={car.name}
-                className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
               />
 
               {/* Top Floating Badges */}
@@ -372,7 +428,7 @@ export default function CarDetails() {
                 <span className="text-zinc-600 font-bold">{car.seatingCapacity}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-black mt-1">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-800 mt-1">
                 {car.name}
               </h1>
 
@@ -625,23 +681,11 @@ export default function CarDetails() {
                   </div>
 
                   {/* Inline City Selector */}
-                  <div className="relative">
-                    <select
-                      value={cityConfig.name.split(' ')[0].toLowerCase()}
-                      onChange={(e) => {
-                        const targetKey = Object.keys(CITIES_CONFIG).find(k => k.toLowerCase().includes(e.target.value.toLowerCase())) || 'delhi';
-                        setSelectedCityKey(targetKey);
-                      }}
-                      className="px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-bold text-black focus:outline-none focus:border-black cursor-pointer shadow-subtle"
-                    >
-                      <option value="delhi">Delhi (0% EV RTO)</option>
-                      <option value="mumbai">Mumbai (MH)</option>
-                      <option value="bangalore">Bangalore (KA)</option>
-                      <option value="hyderabad">Hyderabad (TG)</option>
-                      <option value="pune">Pune (MH)</option>
-                      <option value="ahmedabad">Ahmedabad (GJ)</option>
-                    </select>
-                  </div>
+                  <CarDetailsCityPopover
+                    currentCityName={cityConfig.name}
+                    citiesList={citiesList}
+                    onSelectCity={(key) => setSelectedCityKey(key)}
+                  />
                 </div>
 
                 {/* 100% Unlocked Badge */}
