@@ -40,3 +40,37 @@
 .animate-pulse-subtle {
   animation: pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* Hero Mega Banner: Slow Ken Burns zoom & sliding progress bar */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1%, 0, 0);
+  }
+}
+
+@keyframes bannerProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 8s ease-out forwards;
+}
+
+.animate-banner-progress {
+  transform-origin: left center;
+  animation: bannerProgress 7500ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}

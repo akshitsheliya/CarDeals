@@ -13,6 +13,7 @@ import {
 import { CARS_DATA, BUDGET_FILTERS } from '../data/carsData';
 import { useCity } from '../context/CityContext';
 import AIMatchmaker from '../components/AIMatchmaker';
+import HeroAdBanner from '../components/HeroAdBanner';
 import CarCard from '../components/CarCard';
 import NativeAdBanner from '../components/NativeAdBanner';
 import DiscountTicker from '../components/DiscountTicker';
@@ -73,6 +74,9 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       
+      {/* 0. Full-Width Car Ad Showcase Banner (Top-Right Dots + Play/Pause, Bottom-Right Arrows) */}
+      <HeroAdBanner />
+
       {/* 1. Hero Section + AI Car Matchmaker UI */}
       <AIMatchmaker />
 
