@@ -111,43 +111,43 @@ export default function AIMatchmaker({ onSelectCar }) {
   };
 
   return (
-    <section id="ai-matchmaker" className="w-full pt-10 pb-16 sm:pb-24">
+    <section id="ai-matchmaker" className="w-full pt-8 sm:pt-10 pb-10 sm:pb-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         
         {/* Main Headline */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-900 border border-zinc-200 mb-4 shadow-subtle">
-            <Sparkles className="w-3.5 h-3.5 text-black" />
-            <span>AI CAR MATCHMAKER ENGINE 2.0</span>
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80 mb-3.5">
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+            <span>AI Car Matchmaker 2.0</span>
           </div>
           
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tightest text-zinc-800 leading-[1.1] mb-5">
-            Find the right new car. <br className="hidden sm:inline" />
-            <span className="text-zinc-400">Zero dealer spam.</span> Decoded by AI.
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-[1.18] mb-3">
+            Find the right new car.{' '}
+            <span className="text-slate-400 font-semibold">Zero dealer spam.</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl mx-auto">
-            Instant accurate on-road prices for {cityConfig.name}. No phone numbers required. No endless salesperson calls. Just pure specs, honest verdicts, and variant intelligence.
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+            Accurate on-road prices for {cityConfig.name}, honest AI verdicts, and variant intelligence without sharing your phone number.
           </p>
         </div>
 
         {/* The AI Search Box Container */}
-        <div className="bg-white border border-zinc-300 rounded-3xl p-3 sm:p-4 shadow-elevated transition-all focus-within:border-black focus-within:ring-2 focus-within:ring-black/5">
-          <form onSubmit={handleFormSubmit} className="flex flex-col sm:flex-row items-center gap-3">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-3.5 shadow-sm transition-all focus-within:border-slate-400 focus-within:shadow-md">
+          <form onSubmit={handleFormSubmit} className="flex flex-col sm:flex-row items-center gap-2.5">
             <div className="flex items-center space-x-3 w-full px-3 py-2">
-              <Search className="w-5 h-5 text-zinc-400 shrink-0" />
+              <Search className="w-5 h-5 text-slate-400 shrink-0" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Ask anything: 'Safest 7-seater SUV under 20L' or 'Commute 60km/day'..."
-                className="w-full text-sm sm:text-base text-black placeholder:text-zinc-400 bg-transparent focus:outline-none font-medium"
+                className="w-full text-sm sm:text-base text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none font-medium"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="p-1 text-zinc-400 hover:text-black rounded-lg"
+                  className="p-1 text-slate-400 hover:text-slate-800 rounded-lg"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -157,7 +157,7 @@ export default function AIMatchmaker({ onSelectCar }) {
             <button
               type="submit"
               disabled={isAnalyzing || !query.trim()}
-              className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center space-x-2 px-6 py-3.5 bg-black hover:bg-zinc-800 disabled:bg-zinc-300 text-white rounded-2xl text-sm font-semibold transition-all shadow-subtle active:scale-98"
+              className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center space-x-2 px-5 py-3 bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 text-white rounded-xl text-sm font-semibold transition-all shadow-sm active:scale-98"
             >
               {isAnalyzing ? (
                 <>
@@ -174,9 +174,9 @@ export default function AIMatchmaker({ onSelectCar }) {
           </form>
 
           {/* Interactive Chips */}
-          <div className="mt-3 pt-3 border-t border-zinc-100 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider shrink-0 mr-1">
-              Popular Prompts:
+          <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-slate-400 shrink-0 mr-1">
+              Try asking:
             </span>
             {AI_PROMPT_CHIPS.map((chip, idx) => {
               const isSelected = activeChip === chip.label;
@@ -185,10 +185,10 @@ export default function AIMatchmaker({ onSelectCar }) {
                   key={idx}
                   type="button"
                   onClick={() => handleChipClick(chip)}
-                  className={`text-xs px-3 py-1.5 rounded-xl font-medium transition-all text-left flex items-center space-x-1.5 ${
+                  className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all text-left flex items-center space-x-1.5 ${
                     isSelected
-                      ? 'bg-black text-white'
-                      : 'bg-zinc-50 hover:bg-zinc-100 text-zinc-700 border border-zinc-200 hover:border-zinc-300'
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/80 hover:border-slate-300'
                   }`}
                 >
                   <span>"{chip.label}"</span>

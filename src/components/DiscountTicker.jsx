@@ -30,41 +30,41 @@ export default function DiscountTicker() {
   });
 
   return (
-    <section id="waiting-periods" className="w-full my-16 pt-6">
+    <section id="waiting-periods" className="w-full my-14 pt-4">
       
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
         <div>
-          <div className="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-900 border border-zinc-200 mb-2">
-            <TrendingDown className="w-3.5 h-3.5 text-black" />
-            <span>REAL-TIME MARKET INTELLIGENCE</span>
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 mb-2">
+            <TrendingDown className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Real-Time Market Intelligence</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-black">
+          <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-slate-900">
             Monthly Deals & Waiting Period Tracker
           </h2>
-          <p className="text-sm text-zinc-600 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Crowdsourced and dealer-audited incentives for {cityConfig.name}. Updated this week.
           </p>
         </div>
 
         {/* Tab switch */}
-        <div className="flex items-center p-1 bg-zinc-100 rounded-2xl border border-zinc-200 shrink-0">
+        <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200/80 shrink-0">
           <button
             onClick={() => setActiveTab('discounts')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'discounts'
-                ? 'bg-black text-white shadow-subtle'
-                : 'text-zinc-600 hover:text-black'
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Highest Cash Discounts
           </button>
           <button
             onClick={() => setActiveTab('waiting')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'waiting'
-                ? 'bg-black text-white shadow-subtle'
-                : 'text-zinc-600 hover:text-black'
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Delivery Waiting Times
@@ -73,38 +73,38 @@ export default function DiscountTicker() {
       </div>
 
       {/* Main Table / Grid Container */}
-      <div className="bg-white border border-zinc-200 rounded-3xl overflow-hidden shadow-subtle">
+      <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
         
         {activeTab === 'discounts' ? (
           <div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 uppercase tracking-wider text-[11px]">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider text-xs">
                   <tr>
-                    <th className="py-3.5 px-4 sm:px-6 font-semibold">Car Model</th>
+                    <th className="py-3.5 px-5 sm:px-6 font-semibold">Car Model</th>
                     <th className="py-3.5 px-4 font-semibold">Current Discount Offer</th>
                     <th className="py-3.5 px-4 font-semibold hidden sm:table-cell">Ex-Showroom Price</th>
                     <th className="py-3.5 px-4 font-semibold">Estimated Net Benefit</th>
-                    <th className="py-3.5 px-4 sm:px-6 font-semibold text-right">Action</th>
+                    <th className="py-3.5 px-5 sm:px-6 font-semibold text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-100">
+                <tbody className="divide-y divide-slate-100">
                   {carsByDiscount.map((car) => {
                     const hasDiscount = car.discountAmount > 0;
                     return (
-                      <tr key={car.id} className="hover:bg-zinc-50/80 transition-colors">
+                      <tr key={car.id} className="hover:bg-slate-50/70 transition-colors">
                         
                         {/* Car Name & Thumbnail */}
-                        <td className="py-4 px-4 sm:px-6">
+                        <td className="py-4 px-5 sm:px-6">
                           <div className="flex items-center space-x-3">
                             <img
                               src={car.image}
                               alt={car.name}
-                              className="w-12 h-10 object-cover rounded-xl border border-zinc-200 shrink-0"
+                              className="w-14 h-10 bg-white p-1 object-contain rounded-xl border border-slate-200/80 shrink-0"
                             />
                             <div>
-                              <p className="font-bold text-black">{car.name}</p>
-                              <span className="text-[11px] text-zinc-400">{car.brand} • {car.bodyType}</span>
+                              <p className="font-bold text-slate-900">{car.name}</p>
+                              <span className="text-xs text-slate-500">{car.brand} · {car.bodyType}</span>
                             </div>
                           </div>
                         </td>
@@ -112,37 +112,37 @@ export default function DiscountTicker() {
                         {/* Current Offer Text */}
                         <td className="py-4 px-4">
                           {hasDiscount ? (
-                            <span className="font-semibold text-zinc-900 bg-zinc-100 px-2.5 py-1 rounded-lg border border-zinc-200 text-xs">
+                            <span className="inline-block font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200/70 text-xs">
                               {car.currentDiscount}
                             </span>
                           ) : (
-                            <span className="text-zinc-500 italic text-xs">
+                            <span className="text-slate-500 text-xs">
                               {car.currentDiscount}
                             </span>
                           )}
                         </td>
 
                         {/* Ex Showroom */}
-                        <td className="py-4 px-4 hidden sm:table-cell text-zinc-600 font-medium">
+                        <td className="py-4 px-4 hidden sm:table-cell text-slate-600 font-medium text-sm">
                           {car.exShowroomPrice.display}
                         </td>
 
                         {/* Net Benefit */}
                         <td className="py-4 px-4">
                           {hasDiscount ? (
-                            <span className="font-extrabold text-black text-sm sm:text-base">
+                            <span className="font-bold text-emerald-700 text-sm sm:text-base">
                               Up to {formatRupees(car.discountAmount)}
                             </span>
                           ) : (
-                            <span className="text-zinc-400 font-medium text-xs">High Demand (No Cash Cut)</span>
+                            <span className="text-slate-400 font-medium text-xs">High Demand (No Cash Cut)</span>
                           )}
                         </td>
 
                         {/* Action Link */}
-                        <td className="py-4 px-4 sm:px-6 text-right">
+                        <td className="py-4 px-5 sm:px-6 text-right">
                           <Link
                             to={`/car/${car.id}`}
-                            className="inline-flex items-center space-x-1 text-xs font-bold text-black hover:text-zinc-600 hover:underline"
+                            className="inline-flex items-center space-x-1 text-xs sm:text-sm font-semibold text-slate-900 hover:text-slate-600 hover:underline"
                           >
                             <span>Inspect</span>
                             <ChevronRight className="w-4 h-4" />
@@ -157,14 +157,14 @@ export default function DiscountTicker() {
             </div>
 
             {/* Insider negotiation footnote */}
-            <div className="p-4 sm:p-5 bg-zinc-50 border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-zinc-600 gap-2">
+            <div className="p-4 sm:p-5 bg-slate-50/70 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm text-slate-600 gap-2">
               <div className="flex items-center space-x-2">
-                <AlertCircle className="w-4 h-4 text-black shrink-0" />
+                <AlertCircle className="w-4 h-4 text-slate-700 shrink-0" />
                 <span>
-                  <strong>AUTOPURE Negotiation Tip:</strong> Dealers regularly match third-party car insurance quotes, saving ₹15,000 to ₹35,000 on delivery day.
+                  <strong className="text-slate-900">Negotiation Tip:</strong> Dealers regularly match third-party car insurance quotes, saving ₹15,000 to ₹35,000 on delivery day.
                 </span>
               </div>
-              <span className="text-[11px] text-zinc-400 font-medium">
+              <span className="text-xs text-slate-400 font-medium shrink-0">
                 Audited for {cityConfig.name}
               </span>
             </div>
@@ -172,69 +172,73 @@ export default function DiscountTicker() {
         ) : (
           <div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 uppercase tracking-wider text-[11px]">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider text-xs">
                   <tr>
-                    <th className="py-3.5 px-4 sm:px-6 font-semibold">Car Model</th>
+                    <th className="py-3.5 px-5 sm:px-6 font-semibold">Car Model</th>
                     <th className="py-3.5 px-4 font-semibold">Waiting Period ({cityConfig.name.split(' ')[0]})</th>
                     <th className="py-3.5 px-4 font-semibold hidden sm:table-cell">Fast Delivery Trims</th>
                     <th className="py-3.5 px-4 font-semibold">Delivery Outlook</th>
-                    <th className="py-3.5 px-4 sm:px-6 font-semibold text-right">Variants</th>
+                    <th className="py-3.5 px-5 sm:px-6 font-semibold text-right">Variants</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-100">
+                <tbody className="divide-y divide-slate-100">
                   {carsByWaiting.map((car) => {
                     const isImmediate = car.waitingPeriod.includes('Immediate');
                     return (
-                      <tr key={car.id} className="hover:bg-zinc-50/80 transition-colors">
+                      <tr key={car.id} className="hover:bg-slate-50/70 transition-colors">
                         
                         {/* Car Model */}
-                        <td className="py-4 px-4 sm:px-6">
+                        <td className="py-4 px-5 sm:px-6">
                           <div className="flex items-center space-x-3">
                             <img
                               src={car.image}
                               alt={car.name}
-                              className="w-12 h-10 object-cover rounded-xl border border-zinc-200 shrink-0"
+                              className="w-14 h-10 bg-white p-1 object-contain rounded-xl border border-slate-200/80 shrink-0"
                             />
                             <div>
-                              <p className="font-bold text-black">{car.name}</p>
-                              <span className="text-[11px] text-zinc-400">{car.fuelTypes.join(', ')}</span>
+                              <p className="font-bold text-slate-900">{car.name}</p>
+                              <span className="text-xs text-slate-500">{car.fuelTypes.join(', ')}</span>
                             </div>
                           </div>
                         </td>
 
                         {/* Waiting Period */}
                         <td className="py-4 px-4">
-                          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-zinc-100 text-black border border-zinc-200">
+                          <div className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
+                            isImmediate
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+                              : 'bg-amber-50 text-amber-700 border-amber-200/80'
+                          }`}>
                             <Clock className="w-3.5 h-3.5" />
                             <span>{car.waitingPeriod}</span>
                           </div>
                         </td>
 
                         {/* Fast delivery trims */}
-                        <td className="py-4 px-4 hidden sm:table-cell text-xs text-zinc-600">
+                        <td className="py-4 px-4 hidden sm:table-cell text-xs sm:text-sm text-slate-600">
                           {car.variants[1]?.name || "Mid Trims Ready"}
                         </td>
 
                         {/* Outlook Badge */}
                         <td className="py-4 px-4">
                           {isImmediate ? (
-                            <span className="inline-flex items-center space-x-1 text-xs font-semibold text-zinc-900 bg-zinc-100 px-2.5 py-1 rounded-lg">
-                              <CheckCircle className="w-3.5 h-3.5 text-black" />
+                            <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/70">
+                              <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
                               <span>Ready In Yard</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center space-x-1 text-xs font-semibold text-zinc-600">
+                            <span className="inline-flex items-center space-x-1 text-xs font-medium text-slate-600">
                               <span>Production Backlog</span>
                             </span>
                           )}
                         </td>
 
                         {/* Action Link */}
-                        <td className="py-4 px-4 sm:px-6 text-right">
+                        <td className="py-4 px-5 sm:px-6 text-right">
                           <Link
                             to={`/car/${car.id}`}
-                            className="inline-flex items-center space-x-1 text-xs font-bold text-black hover:text-zinc-600 hover:underline"
+                            className="inline-flex items-center space-x-1 text-xs sm:text-sm font-semibold text-slate-900 hover:text-slate-600 hover:underline"
                           >
                             <span>Trims</span>
                             <ChevronRight className="w-4 h-4" />
@@ -248,9 +252,9 @@ export default function DiscountTicker() {
               </table>
             </div>
 
-            <div className="p-4 sm:p-5 bg-zinc-50 border-t border-zinc-200 text-xs text-zinc-600">
+            <div className="p-4 sm:p-5 bg-slate-50/70 border-t border-slate-200/80 text-xs sm:text-sm text-slate-600">
               <p>
-                ⚡ <strong>Production Tip:</strong> Choosing high-volume colors like White or Silver typically cuts waiting periods by 2-3 weeks across Indian dealerships.
+                <strong className="text-slate-900">Production Tip:</strong> Choosing high-volume colors like White or Silver typically cuts waiting periods by 2–3 weeks across Indian dealerships.
               </p>
             </div>
           </div>

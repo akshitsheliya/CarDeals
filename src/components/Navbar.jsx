@@ -108,29 +108,29 @@ export default function Navbar() {
   const displayCityName = cityConfig.name.split(' ')[0];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-zinc-200 transition-all duration-200">
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex items-center justify-between h-16 sm:h-[72px]">
           
           {/* Logo & Zero Spam Badge */}
           <div className="flex items-center space-x-3">
             <Link to="/" className="flex items-baseline space-x-1.5 group">
-              <span className="text-2xl sm:text-3xl font-extrabold tracking-tightest text-black group-hover:opacity-90 transition-opacity">
-                AUTOPURE<span className="text-zinc-400">.</span>
+              <span className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-slate-900 group-hover:opacity-85 transition-opacity">
+                AUTOPURE<span className="text-slate-400">.</span>
               </span>
             </Link>
-            <div className="hidden sm:inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-zinc-100 text-zinc-800 border border-zinc-300">
-              <ShieldCheck className="w-3 h-3 text-black" />
-              <span>ZERO SPAM</span>
+            <div className="hidden sm:inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Zero Spam</span>
             </div>
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-600">
+          <nav className="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-600">
             <Link 
               to="/cars" 
-              className={`hover:text-black transition-colors duration-150 flex items-center space-x-1.5 ${
-                location.pathname === '/cars' ? 'text-black font-extrabold' : ''
+              className={`hover:text-slate-900 transition-colors duration-150 flex items-center space-x-1.5 ${
+                location.pathname === '/cars' ? 'text-slate-900 font-bold' : ''
               }`}
             >
               <span>New Cars</span>
@@ -138,8 +138,8 @@ export default function Navbar() {
 
             <Link 
               to="/brands" 
-              className={`hover:text-black transition-colors duration-150 flex items-center space-x-1.5 ${
-                location.pathname === '/brands' || location.pathname === '/new-cars' ? 'text-black font-extrabold' : ''
+              className={`hover:text-slate-900 transition-colors duration-150 flex items-center space-x-1.5 ${
+                location.pathname === '/brands' || location.pathname === '/new-cars' ? 'text-slate-900 font-bold' : ''
               }`}
             >
               <span>Brands</span>
@@ -147,24 +147,24 @@ export default function Navbar() {
             
             <Link 
               to="/ai-matchmaker" 
-              className={`hover:text-black transition-colors duration-150 flex items-center space-x-1.5 ${
-                location.pathname === '/ai-matchmaker' ? 'text-black font-extrabold' : ''
+              className={`hover:text-slate-900 transition-colors duration-150 flex items-center space-x-1.5 ${
+                location.pathname === '/ai-matchmaker' ? 'text-indigo-700 font-bold' : ''
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-black" />
+              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
               <span>AI Matchmaker</span>
             </Link>
 
             <Link 
               to="/compare" 
-              className={`hover:text-black transition-colors duration-150 flex items-center space-x-1.5 relative ${
-                location.pathname === '/compare' ? 'text-black font-extrabold' : ''
+              className={`hover:text-slate-900 transition-colors duration-150 flex items-center space-x-1.5 relative ${
+                location.pathname === '/compare' ? 'text-slate-900 font-bold' : ''
               }`}
             >
               <GitCompare className="w-3.5 h-3.5" />
               <span>Compare</span>
               {comparedCars.length > 0 && (
-                <span className="inline-flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-black rounded-full">
+                <span className="inline-flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-slate-900 rounded-full">
                   {comparedCars.length}
                 </span>
               )}
@@ -172,8 +172,8 @@ export default function Navbar() {
 
             <Link 
               to="/waiting-periods" 
-              className={`hover:text-black transition-colors duration-150 flex items-center space-x-1.5 ${
-                location.pathname === '/waiting-periods' ? 'text-black font-extrabold' : ''
+              className={`hover:text-slate-900 transition-colors duration-150 flex items-center space-x-1.5 ${
+                location.pathname === '/waiting-periods' ? 'text-slate-900 font-bold' : ''
               }`}
             >
               <Clock className="w-3.5 h-3.5" />

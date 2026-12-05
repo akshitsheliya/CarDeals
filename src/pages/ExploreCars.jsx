@@ -248,7 +248,7 @@ export default function ExploreCars() {
     <div className="min-h-screen bg-[#FAFAFA] text-zinc-900 pb-28 selection:bg-black selection:text-white">
       
       {/* 1. TOP AI NATURAL LANGUAGE FILTER BAR */}
-      <div className="bg-white border-b border-zinc-200 sticky top-16 sm:top-20 z-30 shadow-subtle">
+      <div className="bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           
           <div className="flex flex-col md:flex-row items-center gap-3">
@@ -520,10 +520,10 @@ export default function ExploreCars() {
                     <React.Fragment key={car.id}>
                       
                       {/* Car Bento Card */}
-                      <div className="bg-white rounded-3xl border border-zinc-200 overflow-hidden hover:border-zinc-400 hover:shadow-elevated transition-all flex flex-col justify-between group">
+                      <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:border-slate-300 hover:shadow-lg transition-all flex flex-col justify-between group">
                         
-                        {/* Image Container */}
-                        <div className="relative aspect-[16/10] bg-white p-3 sm:p-4 flex items-center justify-center overflow-hidden border-b border-zinc-100">
+                        {/* Image Container — Clean, Unobstructed Studio Shot */}
+                        <div className="relative aspect-[16/10] bg-white p-4 sm:p-5 flex items-center justify-center overflow-hidden border-b border-slate-100">
                           <img
                             src={car.image}
                             alt={car.name}
@@ -531,82 +531,85 @@ export default function ExploreCars() {
                             loading="lazy"
                           />
 
-                          {/* Floating Badges */}
-                          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/90 text-white backdrop-blur-md">
-                              {car.safetyRating.split('(')[0]}
+                          {/* Top-Left: Subtle Safety Pill */}
+                          <div className="absolute top-3 left-3">
+                            <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                              car.safetyRating?.includes('5-Star')
+                                ? 'bg-sky-50/95 text-sky-700 border-sky-200/80'
+                                : 'bg-slate-50/95 text-slate-700 border-slate-200/80'
+                            }`}>
+                              {car.safetyRating.split('(')[0].replace('★', '').trim()}
                             </span>
                           </div>
 
+                          {/* Top-Right: Delivery Wait Pill */}
                           <div className="absolute top-3 right-3">
-                            <span className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-black/80 text-white backdrop-blur-md">
-                              {car.waitingPeriod.split('in')[0]}
+                            <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                              car.waitingPeriod?.toLowerCase().includes('immediate')
+                                ? 'bg-emerald-50/95 text-emerald-700 border-emerald-200/80'
+                                : 'bg-amber-50/95 text-amber-700 border-amber-200/80'
+                            }`}>
+                              {car.waitingPeriod.split('in')[0].trim()}
                             </span>
                           </div>
-
-                          {car.currentDiscount && car.discountAmount > 0 && (
-                            <div className="absolute bottom-3 left-3 right-3">
-                              <div className="bg-white/95 backdrop-blur-md border border-zinc-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[11px] font-bold text-black shadow-sm">
-                                <span className="truncate">{car.currentDiscount}</span>
-                                <span className="text-zinc-500 font-normal shrink-0 ml-1">Cash Cut</span>
-                              </div>
-                            </div>
-                          )}
                         </div>
 
                         {/* Card Body */}
-                        <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                           
                           <div>
-                            <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-400 mb-1">
-                              <span>{car.brand} • {car.bodyType}</span>
-                              <span className="text-zinc-600">{car.seatingCapacity}</span>
+                            <div className="flex items-center justify-between text-xs font-medium text-slate-500 mb-1.5">
+                              <span>{car.brand} · {car.bodyType}</span>
+                              <span className="text-slate-600 font-semibold">{car.seatingCapacity}</span>
                             </div>
 
-                            <h3 className="text-xl font-bold tracking-tight text-zinc-800 group-hover:text-black">
+                            <h3 className="text-xl font-bold tracking-tight text-slate-900 group-hover:text-slate-700 transition-colors">
                               {car.name}
                             </h3>
 
-                            <p className="text-xs text-zinc-500 line-clamp-1 mt-1 mb-3">
+                            <p className="text-sm text-slate-500 line-clamp-1 mt-1 mb-4">
                               {car.tagline}
                             </p>
 
                             {/* On-Road Price Block */}
-                            <div className="bg-zinc-50 rounded-2xl p-3 border border-zinc-200 mb-3">
-                              <div className="flex items-center justify-between mb-0.5">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                                  Est. On-Road ({cityConfig.name.split(' ')[0]})
-                                </span>
-                                <span className="text-[10px] text-zinc-500 font-semibold flex items-center space-x-1">
-                                  <LockOpen className="w-2.5 h-2.5 text-black" />
-                                  <span>No Phone Required</span>
-                                </span>
+                            <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-100 mb-3">
+                              <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+                                <span className="font-medium">Est. On-Road ({cityConfig.name.split(' ')[0]})</span>
+                                <span>Incl. RTO & Ins.</span>
                               </div>
-                              <span className="text-lg font-black text-black">
+                              <span className="text-xl font-extrabold text-slate-900 tracking-tight">
                                 {priceRange.displayRange}
                               </span>
                             </div>
 
+                            {/* Discount Strip if active */}
+                            {car.currentDiscount && car.discountAmount > 0 && (
+                              <div className="px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200/60 mb-3 flex items-center justify-between text-xs font-semibold text-emerald-800">
+                                <span className="truncate">{car.currentDiscount}</span>
+                                <span className="text-emerald-600 shrink-0 ml-2">Offer</span>
+                              </div>
+                            )}
+
                             {/* VFM Variant Mention */}
-                            <div className="p-2.5 rounded-xl bg-zinc-100/70 border border-zinc-200 mb-4 text-xs">
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">
-                                Recommended VFM Trim:
+                            <div className="p-3 rounded-xl bg-slate-50/60 border border-slate-200/70 mb-4 text-xs">
+                              <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 block">
+                                ★ Recommended VFM Trim
                               </span>
-                              <div className="flex items-center justify-between mt-0.5">
-                                <span className="font-bold text-black truncate">{vfmVariant.name}</span>
-                                <span className="font-extrabold text-black shrink-0">{formatRupees(vfmVariant.price)}</span>
+                              <div className="flex items-center justify-between mt-1 gap-2">
+                                <span className="font-bold text-slate-900 truncate">{vfmVariant.name}</span>
+                                <span className="font-bold text-slate-900 shrink-0">{formatRupees(vfmVariant.price)}</span>
                               </div>
                             </div>
                           </div>
 
                           {/* Action Buttons */}
-                          <div className="pt-2 border-t border-zinc-100 flex items-center space-x-2">
+                          <div className="pt-3 border-t border-slate-100 flex items-center space-x-2.5">
                             <Link
                               to={`/car/${car.id}`}
-                              className="flex-1 inline-flex items-center justify-center space-x-1 py-2.5 px-3 bg-black hover:bg-zinc-800 text-white rounded-xl text-xs font-bold transition-all shadow-subtle"
+                              className="flex-1 inline-flex items-center justify-center space-x-1.5 py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-semibold transition-all shadow-sm"
                             >
                               <span>View Details</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
+                              <ArrowRight className="w-4 h-4" />
                             </Link>
 
                             <button
@@ -617,14 +620,14 @@ export default function ExploreCars() {
                                   addToCompare(car);
                                 }
                               }}
-                              className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all flex items-center space-x-1 ${
+                              className={`py-2.5 px-3.5 rounded-xl text-xs font-semibold border transition-all flex items-center space-x-1.5 ${
                                 isCompared
-                                  ? 'bg-zinc-900 text-white border-black'
-                                  : 'bg-white hover:bg-zinc-50 text-zinc-700 border-zinc-200'
+                                  ? 'bg-slate-900 text-white border-slate-900'
+                                  : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                               }`}
                             >
-                              {isCompared ? <Check className="w-3.5 h-3.5" /> : <GitCompare className="w-3.5 h-3.5" />}
-                              <span>{isCompared ? 'Added' : '+ Compare'}</span>
+                              {isCompared ? <Check className="w-4 h-4" /> : <GitCompare className="w-4 h-4" />}
+                              <span>{isCompared ? 'Added' : 'Compare'}</span>
                             </button>
                           </div>
 

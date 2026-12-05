@@ -84,32 +84,32 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* 2. Quick Filter Pills (Body Type & Budget) */}
-        <section id="car-grid" className="pt-8 pb-6 border-t border-zinc-200">
+        <section id="car-grid" className="pt-8 pb-6 border-t border-slate-200/80">
           
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-800">
+              <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-slate-900">
                 Verified New Cars Catalog
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-500 mt-1">
-                Showing {filteredCars.length} models with instant calculated On-Road pricing in <span className="font-semibold text-black">{cityConfig.name}</span>
+              <p className="text-sm text-slate-500 mt-1">
+                Showing {filteredCars.length} models with instant On-Road pricing in <span className="font-semibold text-slate-900">{cityConfig.name}</span>
               </p>
             </div>
 
             {/* In-Catalog Quick Search */}
             <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 placeholder="Search Nexon, EV, Creta..."
-                className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-white border border-zinc-200 rounded-xl focus:outline-none focus:border-black font-medium transition-all"
+                className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-slate-400 font-medium transition-all"
               />
               {searchKeyword && (
                 <button
                   onClick={() => setSearchKeyword('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-black"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-800"
                 >
                   Clear
                 </button>
@@ -121,8 +121,8 @@ export default function Home() {
           <div className="space-y-3">
             {/* Budget & Highlight Tabs */}
             <div className="flex items-center space-x-2 overflow-x-auto pb-2 scrollbar-none">
-              <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider shrink-0 mr-1 flex items-center space-x-1">
-                <SlidersHorizontal className="w-3 h-3 text-zinc-500" />
+              <span className="text-xs font-semibold text-slate-500 shrink-0 mr-1 flex items-center space-x-1.5">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
                 <span>Price & Safety:</span>
               </span>
               {BUDGET_FILTERS.map((filter) => {
@@ -131,10 +131,10 @@ export default function Home() {
                   <button
                     key={filter.id}
                     onClick={() => setSelectedFilter(filter.id)}
-                    className={`shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    className={`shrink-0 px-4 py-2 rounded-xl text-xs sm:text-[13px] font-semibold transition-all ${
                       isActive
-                        ? 'bg-black text-white shadow-subtle'
-                        : 'bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200'
+                        ? 'bg-slate-900 text-white shadow-sm'
+                        : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200/80'
                     }`}
                   >
                     {filter.label}
@@ -145,9 +145,9 @@ export default function Home() {
 
             {/* Body Type Tabs */}
             <div className="flex items-center space-x-2 overflow-x-auto pb-2 scrollbar-none">
-              <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider shrink-0 mr-1 flex items-center space-x-1">
-                <Car className="w-3 h-3 text-zinc-500" />
-                <span>Body Silhouette:</span>
+              <span className="text-xs font-semibold text-slate-500 shrink-0 mr-1 flex items-center space-x-1.5">
+                <Car className="w-3.5 h-3.5 text-slate-400" />
+                <span>Body Type:</span>
               </span>
               {bodyTypes.map((type) => {
                 const isActive = bodyTypeFilter === type;
@@ -155,13 +155,13 @@ export default function Home() {
                   <button
                     key={type}
                     onClick={() => setBodyTypeFilter(type)}
-                    className={`shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    className={`shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       isActive
-                        ? 'bg-zinc-900 text-white'
-                        : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-600'
+                        ? 'bg-slate-200/90 text-slate-900'
+                        : 'bg-transparent hover:bg-slate-100 text-slate-500'
                     }`}
                   >
-                    {type === 'all' ? 'All Silhouettes' : type}
+                    {type === 'all' ? 'All Body Types' : type}
                   </button>
                 );
               })}

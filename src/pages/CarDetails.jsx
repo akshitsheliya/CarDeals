@@ -254,8 +254,8 @@ export default function CarDetails() {
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-zinc-900 pb-24 selection:bg-black selection:text-white">
       
-      {/* 1. TOP BREADCRUMB & STICKY SUB-HEADER */}
-      <div className="bg-white/90 backdrop-blur-md border-b border-zinc-200 sticky top-16 sm:top-20 z-40 transition-all shadow-subtle">
+      {/* 1. TOP BREADCRUMB & SUB-HEADER */}
+      <div className="bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           
           {/* Breadcrumb */}
@@ -665,7 +665,7 @@ export default function CarDetails() {
             </div>
 
             {/* RIGHT: KILLER FEATURE 2 - ZERO SPAM INSTANT ON-ROAD PRICE BREAKUP (5 Cols, Sticky) */}
-            <div id="on-road-price" className="lg:col-span-5 sticky top-32 space-y-6">
+            <div id="on-road-price" className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
               
               <div className="bg-white border border-zinc-200 rounded-3xl p-6 sm:p-7 shadow-elevated">
                 

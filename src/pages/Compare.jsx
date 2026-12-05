@@ -522,7 +522,7 @@ export default function Compare() {
     <div className="min-h-screen bg-[#FAFAFA] text-zinc-900 pb-28 selection:bg-black selection:text-white">
       
       {/* 1. TOP BREADCRUMB & CONTEXT HEADER */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-zinc-200 sticky top-16 sm:top-20 z-40 transition-all shadow-subtle">
+      <div className="bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           
           <div className="flex items-center space-x-2 text-xs font-semibold text-zinc-500">
@@ -595,22 +595,26 @@ export default function Compare() {
 
                   <div>
                     {/* Car Image with Studio White Container */}
-                    <div className="relative aspect-[16/10] bg-white rounded-2xl overflow-hidden mb-4 border border-zinc-200 p-3 sm:p-4 flex items-center justify-center">
+                    <div className="relative aspect-[16/10] bg-white rounded-2xl overflow-hidden mb-4 border border-slate-200/80 p-3 sm:p-4 flex items-center justify-center">
                       <img
                         src={item.car.image}
                         alt={item.car.name}
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-2.5 left-2.5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black text-white">
-                          {item.car.safetyRating.split('(')[0]}
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                          item.car.safetyRating?.includes('5-Star')
+                            ? 'bg-sky-50 text-sky-700 border-sky-200/80'
+                            : 'bg-slate-50 text-slate-700 border-slate-200/80'
+                        }`}>
+                          {item.car.safetyRating.split('(')[0].replace('★', '').trim()}
                         </span>
                       </div>
                     </div>
 
                     {/* Switch Car Dropdown */}
                     <div className="mb-3">
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
+                      <label className="text-xs font-semibold text-slate-500 block mb-1">
                         Car Model #{idx + 1}
                       </label>
                       <CustomCarSelect
@@ -623,11 +627,11 @@ export default function Compare() {
                     {/* Switch Variant Dropdown */}
                     <div className="mb-4">
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                        <label className="text-xs font-semibold text-slate-500">
                           Selected Trim
                         </label>
                         {item.variant.isVFM && (
-                          <span className="text-[10px] font-bold text-black bg-zinc-100 px-1.5 py-0.5 rounded">
+                          <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full">
                             ★ VFM Pick
                           </span>
                         )}
@@ -641,18 +645,20 @@ export default function Compare() {
                     </div>
 
                     {/* Pricing Block */}
-                    <div className="p-3.5 bg-zinc-50 rounded-2xl border border-zinc-200 mb-4">
-                      <span className="text-[10px] font-bold uppercase text-zinc-500 block">
+                    <div className="p-3.5 bg-slate-50/80 rounded-xl border border-slate-200/70 mb-4">
+                      <span className="text-xs font-medium text-slate-500 block">
                         Est. On-Road Price ({cityConfig.name.split(' ')[0]})
                       </span>
                       <div className="flex items-baseline space-x-2 mt-0.5">
-                        <span className="text-xl sm:text-2xl font-black text-black">
+                        <span className="text-xl sm:text-2xl font-extrabold text-slate-900">
                           {item.onRoad.formattedTotalExact}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between text-[11px] text-zinc-400 mt-1">
+                      <div className="flex items-center justify-between text-xs text-slate-500 mt-1">
                         <span>Ex-Showroom: {formatRupees(item.variant.price)}</span>
-                        <span>{item.car.discountAmount > 0 ? `-${formatRupees(item.car.discountAmount)} Off` : 'Zero Disc.'}</span>
+                        <span className={item.car.discountAmount > 0 ? 'text-emerald-700 font-semibold' : ''}>
+                          {item.car.discountAmount > 0 ? `-${formatRupees(item.car.discountAmount)} Off` : 'Zero Disc.'}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -660,10 +666,10 @@ export default function Compare() {
                   {/* Lock Deal Action Button */}
                   <button
                     onClick={() => openDealModal(item.car, item.variant)}
-                    className="w-full inline-flex items-center justify-center space-x-1.5 py-2.5 px-4 bg-black hover:bg-zinc-800 text-white rounded-xl text-xs font-bold transition-all shadow-subtle group/btn"
+                    className="w-full inline-flex items-center justify-center space-x-1.5 py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm group/btn"
                   >
                     <span>Lock Deal (Zero Spam)</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
                   </button>
 
                 </div>
@@ -706,7 +712,7 @@ export default function Compare() {
         </div>
 
         {/* 3. SUB-NAVIGATION TABS BAR WITH LIVE SPEC SEARCH */}
-        <div className="bg-white border border-zinc-200 rounded-2xl p-2 sm:p-2.5 mb-8 shadow-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-3 sticky top-32 z-30">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-2 sm:p-2.5 mb-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3 sticky top-16 sm:top-[72px] z-30">
           
           {/* Tab Navigation Pills */}
           <div className="flex items-center space-x-1.5 overflow-x-auto scrollbar-none pb-1 lg:pb-0">

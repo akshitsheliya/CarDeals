@@ -185,31 +185,17 @@ export default function WaitingAndDiscounts() {
     <div className="min-h-screen bg-[#FAFAFA] text-zinc-900 pb-28 selection:bg-black selection:text-white">
       
       {/* Top Header */}
-      <div className="bg-white border-b border-zinc-200 sticky top-16 sm:top-20 z-30 shadow-subtle">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          
-          <div>
-            <div className="flex items-center space-x-2">
-              <span className="w-2 h-2 rounded-full bg-black animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">
-                REAL-TIME INVENTORY AUDIT
-              </span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-zinc-800">
-              Live Delivery Waiting & Discount Tracker
-            </h1>
+      <div className="bg-white border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div className="flex items-center space-x-2 mb-1">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Real-Time Inventory Audit · {cityName}
+            </span>
           </div>
-
-          {/* City Selector Custom Popover */}
-          <div className="flex items-center space-x-2">
-            <span className="text-xs font-semibold text-zinc-500">Auditing for:</span>
-            <CitySelectorPopover
-              currentCityName={cityConfig.name}
-              citiesList={citiesList}
-              onSelectCity={(key) => setSelectedCityKey(key)}
-            />
-          </div>
-
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
+            Live Delivery Waiting & Discount Tracker
+          </h1>
         </div>
       </div>
 

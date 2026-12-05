@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#FAFAFA] text-zinc-900 font-sans antialiased;
+    @apply bg-[#F8FAFC] text-slate-900 font-sans antialiased;
   }
 }
 
