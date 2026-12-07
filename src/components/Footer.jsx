@@ -41,6 +41,7 @@ export default function Footer() {
             </p>
             <ul className="space-y-2.5 text-zinc-600">
               <li><Link to="/brands" className="font-bold text-zinc-900 hover:text-black transition-colors">All Brands in India (38)</Link></li>
+              <li><Link to="/dealers" className="font-bold text-zinc-900 hover:text-black transition-colors">Authorised Car Dealers</Link></li>
               <li><Link to="/car/tata-nexon" className="hover:text-black transition-colors">Tata Nexon</Link></li>
               <li><Link to="/car/mahindra-xuv700" className="hover:text-black transition-colors">Mahindra XUV700</Link></li>
               <li><Link to="/car/hyundai-creta" className="hover:text-black transition-colors">Hyundai Creta</Link></li>

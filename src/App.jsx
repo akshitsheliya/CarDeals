@@ -15,6 +15,8 @@ import Compare from './pages/Compare';
 import AIMatchmakerPage from './pages/AIMatchmakerPage';
 import WaitingAndDiscounts from './pages/WaitingAndDiscounts';
 import BrandsPage from './pages/BrandsPage';
+import DealersPage from './pages/DealersPage';
+import DealerStorePage from './pages/DealerStorePage';
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -42,6 +44,8 @@ export default function App() {
                   <Route path="/cars" element={<ExploreCars />} />
                   <Route path="/brands" element={<BrandsPage />} />
                   <Route path="/new-cars" element={<BrandsPage />} />
+                  <Route path="/dealers" element={<DealersPage />} />
+                  <Route path="/dealer/:brandSlug/:city/:dealerId" element={<DealerStorePage />} />
                   <Route path="/ai-matchmaker" element={<AIMatchmakerPage />} />
                   <Route path="/waiting-periods" element={<WaitingAndDiscounts />} />
                   <Route path="/car/:id" element={<CarDetails />} />
